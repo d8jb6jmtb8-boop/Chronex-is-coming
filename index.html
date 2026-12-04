@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 
-<title>CHRONEX — Coming Soon</title>
+<title>CHRONEX — IS COMING</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
 
 :root {
     --black:#080808;
+    --red:#a80019;
     --gold:#c5a46d;
     --white:#f5f2ed;
-    --grey:#77736d;
 }
 
 * {
@@ -32,7 +32,7 @@ html,body {
     height:100%;
     overflow:hidden;
     background:var(--black);
-    color:var(--white);
+    color:white;
     font-family:'DM Sans',sans-serif;
 }
 
@@ -40,18 +40,14 @@ body {
     position:relative;
 }
 
-button {
-    font-family:inherit;
-}
-
 /* BACKGROUND */
 
-.background {
+.bg {
     position:fixed;
     inset:0;
     background:
-    radial-gradient(ellipse at 50% 45%,#211b12 0%,#100e0b 35%,#080808 75%);
-    z-index:0;
+    radial-gradient(ellipse at 50% 50%,#251b1b 0%,#100c0c 35%,#080808 75%);
+    transition:background .3s;
 }
 
 .grain {
@@ -59,50 +55,66 @@ button {
     inset:-50%;
     width:200%;
     height:200%;
-    opacity:.055;
-    pointer-events:none;
     z-index:30;
+    pointer-events:none;
+    opacity:.07;
 
-    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
 
-    animation:grain .2s steps(2) infinite;
+    animation:noise .2s steps(2) infinite;
 }
 
-@keyframes grain {
+@keyframes noise {
     0% {transform:translate(0,0)}
-    50% {transform:translate(-2%,1%)}
-    100% {transform:translate(1%,-2%)}
+    25% {transform:translate(2%,-1%)}
+    50% {transform:translate(-1%,2%)}
+    75% {transform:translate(1%,1%)}
+}
+
+/* GRID */
+
+.grid {
+    position:fixed;
+    inset:-50%;
+    width:200%;
+    height:200%;
+
+    background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+
+    background-size:55px 55px;
+
+    transform:perspective(500px) rotateX(65deg);
+    opacity:.3;
 }
 
 /* HEADER */
 
 header {
     position:absolute;
+    z-index:20;
     top:0;
     left:0;
     width:100%;
-    padding:30px 5%;
+    padding:27px 5%;
+
     display:flex;
     justify-content:space-between;
     align-items:center;
-    z-index:20;
 }
 
-.logo {
+.brand {
     font-family:'Playfair Display',serif;
     font-size:23px;
     letter-spacing:5px;
     color:var(--gold);
 }
 
-.header-right {
+.header-info {
     font-size:9px;
     letter-spacing:3px;
-    color:#777;
-}
-
-.header-right span {
-    color:var(--gold);
+    color:#888;
 }
 
 /* MAIN */
@@ -110,112 +122,156 @@ header {
 main {
     position:absolute;
     inset:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
     overflow:hidden;
-}
-
-/* ABSTRACT CLOCK */
-
-.clock {
-    position:absolute;
-    width:min(75vw,620px);
-    aspect-ratio:1;
-    border:1px solid rgba(197,164,109,.13);
-    border-radius:50%;
-    transition:transform .15s ease-out;
-}
-
-.clock::before {
-    content:"";
-    position:absolute;
-    inset:10%;
-    border:1px solid rgba(197,164,109,.17);
-    border-radius:50%;
-}
-
-.clock::after {
-    content:"";
-    position:absolute;
-    inset:25%;
-    border:1px solid rgba(197,164,109,.11);
-    border-radius:50%;
-}
-
-.clock-inner {
-    position:absolute;
-    inset:35%;
-    border:1px solid rgba(197,164,109,.25);
-    border-radius:50%;
     display:flex;
     align-items:center;
     justify-content:center;
 }
 
-.clock-inner::after {
+/* WATCH OBJECT */
+
+.watch-stage {
+    position:absolute;
+    width:min(70vw,580px);
+    aspect-ratio:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    transform:scale(.45) rotate(-20deg);
+
+    transition:1s cubic-bezier(.16,1,.3,1);
+}
+
+.watch-stage.show {
+    opacity:1;
+    transform:scale(1) rotate(0deg);
+}
+
+.watch-stage.pulse {
+    animation:watchPulse .35s ease;
+}
+
+@keyframes watchPulse {
+    50% {
+        transform:scale(1.09) rotate(3deg);
+    }
+}
+
+.watch {
+    width:55%;
+    aspect-ratio:1;
+    position:relative;
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle at 35% 25%,#5a4b39,#15110d 35%,#050505 75%);
+
+    border:8px solid #8d7147;
+
+    box-shadow:
+    0 0 0 4px #18120c,
+    0 0 0 7px #c5a46d,
+    0 0 40px rgba(197,164,109,.2),
+    inset 0 0 35px #000;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.watch::before {
     content:"";
-    width:7px;
-    height:7px;
-    background:var(--gold);
+    position:absolute;
+    inset:8%;
+    border:1px solid rgba(197,164,109,.5);
     border-radius:50%;
-    box-shadow:0 0 25px var(--gold);
 }
 
-.orbit {
+.watch::after {
+    content:"CHRONEX";
     position:absolute;
-    inset:0;
-    border-radius:50%;
-    border:1px dashed rgba(197,164,109,.12);
-    animation:rotate 40s linear infinite;
-}
-
-.orbit-two {
-    inset:18%;
-    animation:rotate 25s linear infinite reverse;
-}
-
-@keyframes rotate {
-    to {transform:rotate(360deg)}
-}
-
-.clock-hand {
-    position:absolute;
-    width:1px;
-    height:34%;
-    background:linear-gradient(transparent,var(--gold));
-    top:16%;
-    left:50%;
-    transform-origin:bottom;
-    animation:hand 12s linear infinite;
-}
-
-@keyframes hand {
-    to {transform:rotate(360deg)}
-}
-
-/* ROTATING LABELS */
-
-.clock-label {
-    position:absolute;
+    top:30%;
+    font-family:'Playfair Display',serif;
     color:var(--gold);
-    font-size:8px;
-    letter-spacing:5px;
+    font-size:clamp(8px,1.4vw,15px);
+    letter-spacing:4px;
 }
 
-.label-one {
+.watch-center {
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--gold);
+    z-index:3;
+    box-shadow:0 0 15px var(--gold);
+}
+
+.hand {
+    position:absolute;
+    bottom:50%;
+    left:50%;
+    width:2px;
+    height:27%;
+    background:linear-gradient(to top,#c5a46d,white);
+    transform-origin:bottom;
+    transform:rotate(35deg);
+    border-radius:5px;
+}
+
+.hand.second {
+    height:35%;
+    width:1px;
+    background:#fff;
+    transform:rotate(130deg);
+}
+
+.watch-number {
+    position:absolute;
+    bottom:27%;
+    color:#c5a46d;
+    font-size:9px;
+    letter-spacing:3px;
+}
+
+/* RINGS */
+
+.ring {
+    position:absolute;
+    width:85%;
+    aspect-ratio:1;
+    border-radius:50%;
+    border:1px solid rgba(197,164,109,.2);
+    animation:spin 18s linear infinite;
+}
+
+.ring::before {
+    content:"";
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:var(--red);
+    border-radius:50%;
     top:10%;
-    left:50%;
-    transform:translateX(-50%);
+    left:20%;
+    box-shadow:0 0 20px var(--red);
 }
 
-.label-two {
-    bottom:10%;
-    left:50%;
-    transform:translateX(-50%);
+.ring.two {
+    width:105%;
+    border-style:dashed;
+    opacity:.4;
+    animation-duration:30s;
+    animation-direction:reverse;
 }
 
-/* MAIN CONTENT */
+@keyframes spin {
+    to {transform:rotate(360deg)}
+}
+
+/* MAIN TYPOGRAPHY */
 
 .content {
     position:relative;
@@ -223,35 +279,41 @@ main {
     text-align:center;
     width:100%;
     padding:20px;
+    pointer-events:none;
 }
 
-.pre-title {
+.eyebrow {
     font-size:9px;
-    letter-spacing:9px;
+    letter-spacing:8px;
     color:var(--gold);
-    margin-bottom:35px;
+    margin-bottom:20px;
     opacity:0;
     transform:translateY(20px);
-    transition:1s;
+    transition:.7s;
 }
 
-.pre-title.show {
+.eyebrow.show {
     opacity:1;
     transform:translateY(0);
 }
 
 .title {
-    font-family:'Playfair Display',serif;
-    font-size:clamp(65px,14vw,175px);
-    font-weight:400;
-    letter-spacing:-7px;
-    line-height:1;
+    font-family:'Anton',sans-serif;
+    font-size:clamp(75px,17vw,210px);
+    line-height:.85;
+    letter-spacing:-4px;
+
     color:var(--white);
-    position:relative;
+
+    text-shadow:
+    5px 5px 0 rgba(168,0,25,.7),
+    -3px -3px 0 rgba(197,164,109,.3);
+
     opacity:0;
-    transform:scale(1.3);
+    transform:scale(1.5);
     filter:blur(15px);
-    transition:1.4s cubic-bezier(.2,.8,.2,1);
+
+    transition:1s cubic-bezier(.16,1,.3,1);
 }
 
 .title.show {
@@ -260,16 +322,18 @@ main {
     filter:blur(0);
 }
 
-.title em {
-    color:var(--gold);
-    font-style:italic;
+.title span {
+    color:var(--red);
 }
 
 .subtitle {
-    margin-top:35px;
-    font-size:10px;
-    letter-spacing:8px;
-    color:#aaa;
+    margin-top:25px;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(13px,2vw,19px);
+    letter-spacing:5px;
+    font-style:italic;
+    color:var(--gold);
+
     opacity:0;
     transition:1s;
 }
@@ -278,95 +342,144 @@ main {
     opacity:1;
 }
 
-/* EXPERIMENTAL TEXT */
+/* MESSAGES */
 
-.statement {
+.message {
     position:absolute;
-    left:50%;
-    top:50%;
-    transform:translate(-50%,-50%);
+    z-index:12;
     width:100%;
     padding:20px;
-    font-size:clamp(22px,5vw,65px);
-    font-weight:800;
-    letter-spacing:-2px;
-    line-height:1.15;
-    text-transform:uppercase;
+
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    font-family:'Anton',sans-serif;
+    font-size:clamp(38px,10vw,115px);
     text-align:center;
+    line-height:.95;
+    letter-spacing:1px;
+
     opacity:0;
     pointer-events:none;
-    transition:.5s;
-    z-index:10;
 }
 
-.statement.show {
+.message.show {
     opacity:1;
-    animation:statementIn .7s cubic-bezier(.16,1,.3,1);
+    animation:messageIn .45s cubic-bezier(.16,1,.3,1);
 }
 
-@keyframes statementIn {
+@keyframes messageIn {
     0% {
         opacity:0;
         filter:blur(20px);
-        letter-spacing:15px;
-        transform:translate(-50%,-40%) scale(1.2);
+        transform:translate(-50%,-50%) scale(1.5);
+    }
+    60% {
+        opacity:1;
+        transform:translate(-50%,-50%) scale(.95);
     }
     100% {
         opacity:1;
         filter:blur(0);
-        letter-spacing:-2px;
         transform:translate(-50%,-50%) scale(1);
     }
 }
 
-/* FLOATING ELEMENTS */
+.message .gold {
+    color:var(--gold);
+}
 
-.floating {
+.message .red {
+    color:var(--red);
+}
+
+/* FLOATING WORDS */
+
+.float-word {
     position:absolute;
-    color:rgba(197,164,109,.65);
-    font-family:'Playfair Display',serif;
-    font-style:italic;
-    font-size:clamp(35px,7vw,90px);
-    pointer-events:none;
+    font-family:'Anton',sans-serif;
+    font-size:clamp(30px,6vw,75px);
+    color:rgba(197,164,109,.35);
+    opacity:0;
     z-index:2;
-    animation:float 8s ease-in-out infinite;
+    pointer-events:none;
 }
 
-.f1 {
-    top:22%;
-    left:9%;
+.float-word.active {
+    animation:floatWord 2s ease forwards;
 }
 
-.f2 {
-    bottom:20%;
-    right:9%;
-    animation-delay:-4s;
+@keyframes floatWord {
+    0% {
+        opacity:0;
+        transform:translateY(50px) rotate(-10deg);
+    }
+    30% {
+        opacity:.7;
+    }
+    100% {
+        opacity:0;
+        transform:translateY(-80px) rotate(10deg);
+    }
 }
 
-@keyframes float {
-    50% {transform:translateY(-20px) rotate(8deg)}
+.float-one {
+    left:8%;
+    top:35%;
 }
 
-/* LINES */
+.float-two {
+    right:8%;
+    bottom:30%;
+}
 
-.line {
+/* FLASH */
+
+.flash {
+    position:fixed;
+    inset:0;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+    z-index:40;
+}
+
+.flash.red {
+    background:#b00020;
+}
+
+.flash.active {
+    animation:flash .22s ease-out;
+}
+
+@keyframes flash {
+    0% {opacity:.85}
+    100% {opacity:0}
+}
+
+/* GLITCH */
+
+.glitch {
+    animation:glitch .25s steps(2);
+}
+
+@keyframes glitch {
+    0% {transform:translate(0)}
+    20% {transform:translate(-8px,3px)}
+    40% {transform:translate(8px,-3px)}
+    60% {transform:translate(-4px,1px)}
+    80% {transform:translate(4px,-2px)}
+    100% {transform:translate(0)}
+}
+
+/* PARTICLES */
+
+#particles {
     position:absolute;
-    background:var(--gold);
-    opacity:.25;
-}
-
-.line-a {
-    width:1px;
-    height:100%;
-    left:15%;
-    top:0;
-}
-
-.line-b {
-    width:1px;
-    height:100%;
-    right:15%;
-    top:0;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
 }
 
 /* FOOTER */
@@ -376,47 +489,39 @@ footer {
     bottom:0;
     left:0;
     width:100%;
-    padding:30px 5%;
+    z-index:20;
+    padding:25px 5%;
+
     display:flex;
     justify-content:space-between;
     align-items:center;
-    z-index:20;
 }
 
-.footer-left {
+.footer-left,.footer-right {
     font-size:8px;
     letter-spacing:3px;
     color:#777;
 }
 
-.footer-left strong {
+.footer-left span {
     color:var(--gold);
-    font-weight:400;
 }
-
-.footer-right {
-    font-size:9px;
-    letter-spacing:3px;
-    color:#777;
-}
-
-/* PROGRESS */
 
 .progress {
     position:fixed;
+    height:2px;
     bottom:0;
     left:0;
     width:100%;
-    height:2px;
     background:#222;
-    z-index:40;
+    z-index:50;
 }
 
 .progress-bar {
-    height:100%;
     width:0;
+    height:100%;
     background:var(--gold);
-    box-shadow:0 0 12px var(--gold);
+    box-shadow:0 0 15px var(--gold);
 }
 
 /* START */
@@ -427,8 +532,8 @@ footer {
     background:#080808;
     z-index:100;
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
     flex-direction:column;
     transition:1s;
 }
@@ -438,63 +543,46 @@ footer {
     visibility:hidden;
 }
 
-.start-brand {
-    font-family:'Playfair Display',serif;
-    font-size:clamp(45px,10vw,90px);
-    letter-spacing:5px;
-    color:var(--gold);
+.start-title {
+    font-family:'Anton',sans-serif;
+    font-size:clamp(70px,14vw,150px);
+    letter-spacing:-2px;
+}
+
+.start-title span {
+    color:var(--red);
 }
 
 .start-caption {
     font-size:9px;
-    letter-spacing:6px;
-    color:#777;
+    letter-spacing:7px;
+    color:var(--gold);
     margin-top:15px;
 }
 
 .enter {
     margin-top:55px;
-    padding:17px 35px;
+    padding:18px 35px;
     background:transparent;
-    border:1px solid rgba(197,164,109,.6);
+    border:1px solid var(--gold);
     color:var(--gold);
-    font-size:9px;
     letter-spacing:4px;
+    font-size:9px;
     cursor:pointer;
     transition:.4s;
 }
 
 .enter:hover {
     background:var(--gold);
-    color:#080808;
-    box-shadow:0 0 40px rgba(197,164,109,.3);
+    color:black;
+    box-shadow:0 0 35px rgba(197,164,109,.3);
 }
 
-.start-small {
-    color:#555;
+.start-note {
     font-size:8px;
     letter-spacing:3px;
+    color:#555;
     margin-top:20px;
-}
-
-/* FLASH */
-
-.flash {
-    position:fixed;
-    inset:0;
-    background:var(--gold);
-    opacity:0;
-    pointer-events:none;
-    z-index:50;
-}
-
-.flash.active {
-    animation:flash .3s ease-out;
-}
-
-@keyframes flash {
-    0% {opacity:.4}
-    100% {opacity:0}
 }
 
 /* RESPONSIVE */
@@ -502,66 +590,41 @@ footer {
 @media(max-width:600px) {
 
     header {
-        padding:25px 6%;
+        padding:22px 6%;
     }
 
-    .logo {
-        font-size:19px;
-        letter-spacing:4px;
+    .brand {
+        font-size:18px;
     }
 
-    .header-right {
+    .header-info {
         font-size:7px;
-        letter-spacing:2px;
+        letter-spacing:1px;
+    }
+
+    .watch-stage {
+        width:100vw;
     }
 
     .title {
-        letter-spacing:-4px;
+        font-size:22vw;
     }
 
-    .pre-title {
-        font-size:8px;
+    .eyebrow {
         letter-spacing:5px;
     }
 
     .subtitle {
-        font-size:8px;
-        letter-spacing:4px;
-    }
-
-    .clock {
-        width:100vw;
-    }
-
-    .floating {
-        font-size:40px;
-    }
-
-    .f1 {
-        top:24%;
-        left:5%;
-    }
-
-    .f2 {
-        bottom:23%;
-        right:5%;
-    }
-
-    .line-a {
-        left:5%;
-    }
-
-    .line-b {
-        right:5%;
+        letter-spacing:3px;
     }
 
     footer {
-        padding:25px 6%;
+        padding:20px 6%;
     }
 
     .footer-left,.footer-right {
         font-size:7px;
-        letter-spacing:2px;
+        letter-spacing:1px;
     }
 
 }
@@ -571,23 +634,32 @@ footer {
 
 <body>
 
-<div class="background"></div>
+<div class="bg" id="bg"></div>
+<div class="grid"></div>
 <div class="grain"></div>
+
+<canvas id="particles"></canvas>
+
+<div class="flash" id="flash"></div>
+
+<!-- INTRO -->
 
 <div class="start" id="start">
 
-    <div class="start-brand">CHRONEX</div>
+    <div class="start-title">
+        CHRON<span>EX</span>
+    </div>
 
     <div class="start-caption">
-        AN EXPERIMENT IN TIME
+        LE TEMPS CHANGE.
     </div>
 
     <button class="enter" id="enter">
-        ENTER THE UNKNOWN →
+        ENTRER DANS L'UNIVERS →
     </button>
 
-    <div class="start-small">
-        HEADPHONES RECOMMENDED
+    <div class="start-note">
+        EXPÉRIENCE AUDIOVISUELLE
     </div>
 
 </div>
@@ -598,69 +670,69 @@ footer {
 
 <header>
 
-    <div class="logo">CHRONEX.</div>
+    <div class="brand">CHRONEX.</div>
 
-    <div class="header-right">
-        OBJECTS OF <span>TIME</span> — 001
+    <div class="header-info">
+        L'ART DU TEMPS — <span style="color:#c5a46d">001</span>
     </div>
 
 </header>
 
 <main>
 
-    <div class="line line-a"></div>
-    <div class="line line-b"></div>
+    <div class="watch-stage" id="watchStage">
 
-    <div class="clock" id="clock">
+        <div class="ring"></div>
+        <div class="ring two"></div>
 
-        <div class="orbit"></div>
-        <div class="orbit orbit-two"></div>
+        <div class="watch">
 
-        <div class="clock-inner">
-            <div class="clock-hand"></div>
-        </div>
+            <div class="watch-center"></div>
+            <div class="hand"></div>
+            <div class="hand second"></div>
 
-        <div class="clock-label label-one">
-            TIME IS AN ART
-        </div>
+            <div class="watch-number">XX · XX · XX</div>
 
-        <div class="clock-label label-two">
-            CHRONEX · 2026
         </div>
 
     </div>
 
-    <div class="floating f1">X.</div>
-    <div class="floating f2">01</div>
+    <div class="float-word float-one" id="floatOne">
+        TEMPS.
+    </div>
+
+    <div class="float-word float-two" id="floatTwo">
+        STYLE.
+    </div>
 
     <div class="content">
 
-        <div class="pre-title" id="preTitle">
-            THE ART OF TIME
+        <div class="eyebrow" id="eyebrow">
+            UNE AUTRE VISION DU TEMPS
         </div>
 
         <h1 class="title" id="title">
-            CHRON<em>EX</em>
+            CHRON<span>EX</span>
         </h1>
 
         <div class="subtitle" id="subtitle">
-            TIME TAKES A NEW FORM
+            L'ÉLÉGANCE N'A PAS DE LIMITES.
         </div>
 
     </div>
 
-    <div class="statement" id="statement"></div>
+    <div class="message" id="message"></div>
 
 </main>
 
 <footer>
 
     <div class="footer-left">
-        <strong>CHRONEX®</strong> — EST. 2026
+        <span>CHRONEX®</span> — EST. 2026
     </div>
 
     <div class="footer-right" id="counter">
-        00 : 00
+        00:00
     </div>
 
 </footer>
@@ -669,9 +741,9 @@ footer {
     <div class="progress-bar" id="progress"></div>
 </div>
 
-<div class="flash" id="flash"></div>
-
 <script>
+
+/* ELEMENTS */
 
 const music = document.getElementById('music');
 const enter = document.getElementById('enter');
@@ -679,23 +751,32 @@ const start = document.getElementById('start');
 
 const title = document.getElementById('title');
 const subtitle = document.getElementById('subtitle');
-const preTitle = document.getElementById('preTitle');
-const statement = document.getElementById('statement');
+const eyebrow = document.getElementById('eyebrow');
 
-const clock = document.getElementById('clock');
+const message = document.getElementById('message');
+
+const watchStage = document.getElementById('watchStage');
+
 const flash = document.getElementById('flash');
+const bg = document.getElementById('bg');
 
 const progress = document.getElementById('progress');
 const counter = document.getElementById('counter');
 
+const floatOne = document.getElementById('floatOne');
+const floatTwo = document.getElementById('floatTwo');
+
 let audioContext;
 let analyser;
-let audioSource;
+let source;
 let data;
-let active = false;
+
+let playing = false;
 let currentScene = -1;
+let lastBeat = 0;
 
 const duration = 16.997;
+
 
 /* AUDIO */
 
@@ -711,68 +792,338 @@ function setupAudio() {
     analyser = audioContext.createAnalyser();
 
     analyser.fftSize = 256;
-    analyser.smoothingTimeConstant = .65;
+    analyser.smoothingTimeConstant = .55;
 
-    audioSource = audioContext.createMediaElementSource(music);
+    source = audioContext.createMediaElementSource(music);
 
-    audioSource.connect(analyser);
+    source.connect(analyser);
     analyser.connect(audioContext.destination);
 
     data = new Uint8Array(analyser.frequencyBinCount);
 
 }
 
-/* TIMELINE */
+
+/* SCENES SYNCHRONISÉES */
 
 const scenes = [
 
-    {
-        time:0,
-        type:'intro'
-    },
+    {time:0,type:'intro'},
 
-    {
-        time:1.7,
-        type:'text',
-        text:'TIME IS<br>MORE THAN TIME.'
-    },
+    {time:0.85,type:'text',
+    text:'LE TEMPS<br>N’ATTEND PERSONNE.'},
 
-    {
-        time:4.1,
-        type:'text',
-        text:'IT IS AN<br>EXPRESSION.'
-    },
+    {time:1.85,type:'text',
+    text:'ET TOI<br><span class="gold">NON PLUS.</span>'},
 
-    {
-        time:6.5,
-        type:'text',
-        text:'AN ATTITUDE.'
-    },
+    {time:3.15,type:'watch'},
 
-    {
-        time:8.9,
-        type:'text',
-        text:'A STATEMENT.'
-    },
+    {time:4.37,type:'text',
+    text:'PLUS QU’UNE<br><span class="gold">MONTRE.</span>'},
 
-    {
-        time:11.3,
-        type:'reveal'
-    },
+    {time:5.99,type:'text',
+    text:'UNE<br>ATTITUDE.'},
 
-    {
-        time:13.1,
-        type:'final',
-        text:'IS COMING.'
-    },
+    {time:6.59,type:'watch'},
 
-    {
-        time:15.2,
-        type:'ending',
-        text:'THE ART OF TIME.'
-    }
+    {time:7.62,type:'text',
+    text:'TON TEMPS.<br><span class="gold">TES RÈGLES.</span>'},
+
+    {time:9.23,type:'text',
+    text:'LE STYLE<br>N’A PAS DE LIMITES.'},
+
+    {time:10.81,type:'watch'},
+
+    {time:12.02,type:'text',
+    text:'L’ATTENTE<br>TOUCHE À SA FIN.'},
+
+    {time:13.22,type:'reveal'},
+
+    {time:14.05,type:'final'},
+
+    {time:15.26,type:'ending'}
 
 ];
+
+
+/* FLASH */
+
+function flashScreen(red=false) {
+
+    flash.className='flash';
+
+    if(red) flash.classList.add('red');
+
+    void flash.offsetWidth;
+
+    flash.classList.add('active');
+
+}
+
+
+/* GLITCH */
+
+function glitch() {
+
+    document.body.classList.remove('glitch');
+
+    void document.body.offsetWidth;
+
+    document.body.classList.add('glitch');
+
+}
+
+
+/* FLOATING WORDS */
+
+function floatWords() {
+
+    floatOne.classList.remove('active');
+    floatTwo.classList.remove('active');
+
+    void floatOne.offsetWidth;
+
+    floatOne.classList.add('active');
+    floatTwo.classList.add('active');
+
+}
+
+
+/* SCENE ENGINE */
+
+function changeScene(index) {
+
+    if(index===currentScene) return;
+
+    currentScene=index;
+
+    const scene=scenes[index];
+
+    message.classList.remove('show');
+
+    title.classList.remove('show');
+    subtitle.classList.remove('show');
+    eyebrow.classList.remove('show');
+
+    if(scene.type==='intro') {
+
+        watchStage.classList.remove('show');
+
+    }
+
+    if(scene.type==='text') {
+
+        message.innerHTML=scene.text;
+
+        message.classList.add('show');
+
+        glitch();
+
+        floatWords();
+
+    }
+
+    if(scene.type==='watch') {
+
+        message.innerHTML='';
+
+        watchStage.classList.add('show');
+
+        watchStage.classList.remove('pulse');
+
+        void watchStage.offsetWidth;
+
+        watchStage.classList.add('pulse');
+
+        flashScreen();
+
+    }
+
+    if(scene.type==='reveal') {
+
+        message.innerHTML='';
+
+        watchStage.classList.remove('show');
+
+        flashScreen(true);
+
+        title.classList.add('show');
+        eyebrow.classList.add('show');
+
+        setTimeout(()=>{
+            subtitle.classList.add('show');
+        },350);
+
+        glitch();
+
+    }
+
+    if(scene.type==='final') {
+
+        flashScreen();
+
+        message.innerHTML=`
+        <span style="font-family:Anton">
+        CHRONEX
+        </span>
+        `;
+
+        message.classList.add('show');
+
+        title.classList.remove('show');
+        subtitle.classList.remove('show');
+
+    }
+
+    if(scene.type==='ending') {
+
+        flashScreen(true);
+
+        message.innerHTML=`
+        <span style="
+        color:#c5a46d;
+        font-family:Anton;
+        font-size:1.1em;
+        ">
+        CHRONEX<br>
+        IS COMING
+        </span>
+        `;
+
+        message.classList.add('show');
+
+    }
+
+}
+
+
+/* BASS ANALYSIS */
+
+function getBass() {
+
+    if(!analyser) return 0;
+
+    analyser.getByteFrequencyData(data);
+
+    let sum=0;
+
+    for(let i=0;i<14;i++) {
+
+        sum+=data[i];
+
+    }
+
+    return sum/14/255;
+
+}
+
+
+/* PARTICLES */
+
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+
+let particles=[];
+
+function resize() {
+
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+
+}
+
+window.addEventListener('resize',resize);
+
+resize();
+
+class Particle {
+
+    constructor() {
+
+        this.reset();
+
+    }
+
+    reset() {
+
+        this.x=Math.random()*canvas.width;
+        this.y=Math.random()*canvas.height;
+
+        this.size=Math.random()*2;
+        this.speed=Math.random()*.8+.2;
+
+        this.alpha=Math.random()*.5;
+
+    }
+
+    update(bass) {
+
+        this.y-=this.speed*(1+bass*5);
+
+        if(this.y<0) this.reset();
+
+    }
+
+    draw() {
+
+        ctx.fillStyle=
+        `rgba(197,164,109,${this.alpha})`;
+
+        ctx.beginPath();
+
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+
+        ctx.fill();
+
+    }
+
+}
+
+for(let i=0;i<100;i++) {
+
+    particles.push(new Particle());
+
+}
+
+function animateParticles(bass) {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+
+        p.update(bass);
+        p.draw();
+
+    });
+
+}
+
+
+/* AUDIO REACTION */
+
+function audioEffects(bass) {
+
+    const scale=1+bass*.10;
+
+    watchStage.style.filter=
+    `drop-shadow(0 0 ${bass*45}px rgba(197,164,109,.7))`;
+
+    const now=performance.now();
+
+    if(bass>.67 && now-lastBeat>450) {
+
+        watchStage.classList.remove('pulse');
+
+        void watchStage.offsetWidth;
+
+        watchStage.classList.add('pulse');
+
+        lastBeat=now;
+
+    }
+
+}
+
 
 /* START */
 
@@ -788,7 +1139,7 @@ enter.addEventListener('click',async()=>{
 
         await music.play();
 
-        active=true;
+        playing=true;
 
         start.classList.add('hide');
 
@@ -796,129 +1147,18 @@ enter.addEventListener('click',async()=>{
 
     } catch(e) {
 
-        alert("Vérifie que Carnival.mp3 se trouve dans le même dossier que index.html.");
+        alert("Impossible de lancer la musique. Vérifie le fichier Carnival.mp3.");
 
     }
 
 });
 
-/* FLASH */
-
-function flashScreen(){
-
-    flash.classList.remove('active');
-
-    void flash.offsetWidth;
-
-    flash.classList.add('active');
-
-}
-
-/* SCENE */
-
-function changeScene(index){
-
-    if(index===currentScene)return;
-
-    currentScene=index;
-
-    const scene=scenes[index];
-
-    statement.classList.remove('show');
-
-    title.classList.remove('show');
-    subtitle.classList.remove('show');
-    preTitle.classList.remove('show');
-
-    if(scene.type==='intro'){
-
-        clock.style.opacity='0';
-
-    }
-
-    if(scene.type==='text'){
-
-        clock.style.opacity='1';
-
-        statement.innerHTML=scene.text;
-
-        statement.classList.add('show');
-
-    }
-
-    if(scene.type==='reveal'){
-
-        statement.innerHTML='';
-
-        flashScreen();
-
-        title.classList.add('show');
-
-        preTitle.classList.add('show');
-
-        setTimeout(()=>{
-            subtitle.classList.add('show');
-        },400);
-
-    }
-
-    if(scene.type==='final'){
-
-        flashScreen();
-
-        statement.innerHTML='CHRONEX<br><span style="color:#c5a46d;font-family:Playfair Display;font-style:italic">IS COMING.</span>';
-
-        statement.classList.add('show');
-
-        title.classList.remove('show');
-        subtitle.classList.remove('show');
-
-    }
-
-    if(scene.type==='ending'){
-
-        statement.innerHTML=`
-        <span style="
-        font-family:'Playfair Display';
-        font-weight:400;
-        color:#c5a46d;
-        font-size:.75em;
-        ">
-        ${scene.text}
-        </span>
-        `;
-
-        statement.classList.add('show');
-
-    }
-
-}
-
-/* AUDIO ANALYSIS */
-
-function getBass(){
-
-    if(!analyser)return 0;
-
-    analyser.getByteFrequencyData(data);
-
-    let sum=0;
-
-    for(let i=0;i<14;i++){
-        sum+=data[i];
-    }
-
-    return sum/14/255;
-
-}
 
 /* MAIN LOOP */
 
-let lastBeat=0;
+function update() {
 
-function update(){
-
-    if(!active)return;
+    if(!playing) return;
 
     const time=music.currentTime;
 
@@ -926,89 +1166,58 @@ function update(){
 
     let index=0;
 
-    for(let i=0;i<scenes.length;i++){
+    for(let i=0;i<scenes.length;i++) {
 
-        if(time>=scenes[i].time){
+        if(time>=scenes[i].time) {
+
             index=i;
+
         }
 
     }
 
     changeScene(index);
 
-    const percentage=Math.min(time/duration*100,100);
+    audioEffects(bass);
 
-    progress.style.width=percentage+'%';
+    animateParticles(bass);
 
-    const seconds=Math.floor(time);
+    progress.style.width=
+    Math.min(time/duration*100,100)+'%';
 
     counter.textContent=
-    '00 : '+String(seconds).padStart(2,'0');
+    '00:'+String(Math.floor(time)).padStart(2,'0');
 
-    /* SOUND REACTION */
-
-    const scale=1+bass*.09;
-
-    clock.style.transform=
-    `scale(${scale}) rotate(${bass*4}deg)`;
-
-    clock.style.filter=
-    `drop-shadow(0 0 ${bass*40}px rgba(197,164,109,.4))`;
-
-    const now=performance.now();
-
-    if(bass>.72 && now-lastBeat>400){
-
-        clock.style.borderColor='rgba(197,164,109,.6)';
-
-        lastBeat=now;
-
-    }else{
-
-        clock.style.borderColor='rgba(197,164,109,.13)';
-
-    }
+    bg.style.transform=
+    `scale(${1+bass*.025})`;
 
     requestAnimationFrame(update);
 
 }
 
+
 /* END */
 
 music.addEventListener('ended',()=>{
 
-    active=false;
+    playing=false;
 
     progress.style.width='100%';
 
-    flashScreen();
+    flashScreen(true);
 
-    statement.innerHTML=`
-        CHRONEX<br>
-        <span style="
-        font-family:'Playfair Display';
-        font-style:italic;
-        color:#c5a46d;
-        font-weight:400;
-        ">
-        THE ART OF TIME.
-        </span>
+    message.innerHTML=`
+    <span style="
+    font-family:Anton;
+    color:#c5a46d;
+    font-size:1.1em;
+    ">
+    CHRONEX<br>
+    IS COMING
+    </span>
     `;
 
-    statement.classList.add('show');
-
-});
-
-/* MOUSE MOVEMENT */
-
-document.addEventListener('mousemove',(e)=>{
-
-    const x=(e.clientX/window.innerWidth-.5)*15;
-
-    const y=(e.clientY/window.innerHeight-.5)*15;
-
-    clock.style.marginLeft=x+'px';
-    clock.style.marginTop=y+'px';
+    message.classList.add('show');
 
 });
 
