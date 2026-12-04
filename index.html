@@ -3,22 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#050505">
 
 <title>CHRONEX — IS COMING</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 
 <style>
 
 :root {
-    --black:#080808;
-    --red:#a80019;
-    --gold:#c5a46d;
-    --white:#f5f2ed;
+    --black:#050505;
+    --white:#f5f5f5;
+    --silver:#c8cbd0;
+    --red:#b00020;
 }
 
 * {
@@ -40,398 +49,210 @@ body {
     position:relative;
 }
 
-/* BACKGROUND */
-
-.bg {
+#scene {
     position:fixed;
     inset:0;
-    background:
-    radial-gradient(ellipse at 50% 50%,#251b1b 0%,#100c0c 35%,#080808 75%);
-    transition:background .3s;
+    z-index:1;
 }
 
-.grain {
+#scene canvas {
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+.vignette {
+    position:fixed;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+
+    background:
+    radial-gradient(ellipse at center,
+    transparent 30%,
+    rgba(0,0,0,.45) 70%,
+    #000 110%);
+}
+
+.noise {
     position:fixed;
     inset:-50%;
     width:200%;
     height:200%;
-    z-index:30;
+    z-index:20;
     pointer-events:none;
-    opacity:.07;
+    opacity:.045;
 
     background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
-
-    animation:noise .2s steps(2) infinite;
 }
-
-@keyframes noise {
-    0% {transform:translate(0,0)}
-    25% {transform:translate(2%,-1%)}
-    50% {transform:translate(-1%,2%)}
-    75% {transform:translate(1%,1%)}
-}
-
-/* GRID */
-
-.grid {
-    position:fixed;
-    inset:-50%;
-    width:200%;
-    height:200%;
-
-    background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-
-    background-size:55px 55px;
-
-    transform:perspective(500px) rotateX(65deg);
-    opacity:.3;
-}
-
-/* HEADER */
 
 header {
     position:absolute;
-    z-index:20;
     top:0;
     left:0;
     width:100%;
-    padding:27px 5%;
-
+    padding:30px 5%;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    z-index:10;
 }
 
-.brand {
+.logo {
     font-family:'Playfair Display',serif;
-    font-size:23px;
-    letter-spacing:5px;
-    color:var(--gold);
+    font-size:24px;
+    letter-spacing:6px;
 }
 
 .header-info {
     font-size:9px;
     letter-spacing:3px;
-    color:#888;
+    color:#777;
 }
 
-/* MAIN */
+.header-info span {
+    color:#fff;
+}
 
-main {
+.scene-label {
     position:absolute;
-    inset:0;
-    overflow:hidden;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-/* WATCH OBJECT */
-
-.watch-stage {
-    position:absolute;
-    width:min(70vw,580px);
-    aspect-ratio:1;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    opacity:0;
-    transform:scale(.45) rotate(-20deg);
-
-    transition:1s cubic-bezier(.16,1,.3,1);
-}
-
-.watch-stage.show {
-    opacity:1;
-    transform:scale(1) rotate(0deg);
-}
-
-.watch-stage.pulse {
-    animation:watchPulse .35s ease;
-}
-
-@keyframes watchPulse {
-    50% {
-        transform:scale(1.09) rotate(3deg);
-    }
-}
-
-.watch {
-    width:55%;
-    aspect-ratio:1;
-    position:relative;
-    border-radius:50%;
-
-    background:
-    radial-gradient(circle at 35% 25%,#5a4b39,#15110d 35%,#050505 75%);
-
-    border:8px solid #8d7147;
-
-    box-shadow:
-    0 0 0 4px #18120c,
-    0 0 0 7px #c5a46d,
-    0 0 40px rgba(197,164,109,.2),
-    inset 0 0 35px #000;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-
-.watch::before {
-    content:"";
-    position:absolute;
-    inset:8%;
-    border:1px solid rgba(197,164,109,.5);
-    border-radius:50%;
-}
-
-.watch::after {
-    content:"CHRONEX";
-    position:absolute;
-    top:30%;
-    font-family:'Playfair Display',serif;
-    color:var(--gold);
-    font-size:clamp(8px,1.4vw,15px);
-    letter-spacing:4px;
-}
-
-.watch-center {
-    position:absolute;
-    width:8px;
-    height:8px;
-    border-radius:50%;
-    background:var(--gold);
-    z-index:3;
-    box-shadow:0 0 15px var(--gold);
-}
-
-.hand {
-    position:absolute;
-    bottom:50%;
-    left:50%;
-    width:2px;
-    height:27%;
-    background:linear-gradient(to top,#c5a46d,white);
-    transform-origin:bottom;
-    transform:rotate(35deg);
-    border-radius:5px;
-}
-
-.hand.second {
-    height:35%;
-    width:1px;
-    background:#fff;
-    transform:rotate(130deg);
-}
-
-.watch-number {
-    position:absolute;
-    bottom:27%;
-    color:#c5a46d;
-    font-size:9px;
-    letter-spacing:3px;
-}
-
-/* RINGS */
-
-.ring {
-    position:absolute;
-    width:85%;
-    aspect-ratio:1;
-    border-radius:50%;
-    border:1px solid rgba(197,164,109,.2);
-    animation:spin 18s linear infinite;
-}
-
-.ring::before {
-    content:"";
-    position:absolute;
-    width:12px;
-    height:12px;
-    background:var(--red);
-    border-radius:50%;
-    top:10%;
-    left:20%;
-    box-shadow:0 0 20px var(--red);
-}
-
-.ring.two {
-    width:105%;
-    border-style:dashed;
-    opacity:.4;
-    animation-duration:30s;
-    animation-direction:reverse;
-}
-
-@keyframes spin {
-    to {transform:rotate(360deg)}
-}
-
-/* MAIN TYPOGRAPHY */
-
-.content {
-    position:relative;
-    z-index:5;
-    text-align:center;
-    width:100%;
-    padding:20px;
+    top:50%;
+    left:6%;
+    transform:translateY(-50%);
+    z-index:8;
     pointer-events:none;
 }
 
-.eyebrow {
+.label-small {
     font-size:9px;
-    letter-spacing:8px;
-    color:var(--gold);
-    margin-bottom:20px;
-    opacity:0;
-    transform:translateY(20px);
-    transition:.7s;
-}
-
-.eyebrow.show {
-    opacity:1;
-    transform:translateY(0);
-}
-
-.title {
-    font-family:'Anton',sans-serif;
-    font-size:clamp(75px,17vw,210px);
-    line-height:.85;
-    letter-spacing:-4px;
-
-    color:var(--white);
-
-    text-shadow:
-    5px 5px 0 rgba(168,0,25,.7),
-    -3px -3px 0 rgba(197,164,109,.3);
-
-    opacity:0;
-    transform:scale(1.5);
-    filter:blur(15px);
-
-    transition:1s cubic-bezier(.16,1,.3,1);
-}
-
-.title.show {
-    opacity:1;
-    transform:scale(1);
-    filter:blur(0);
-}
-
-.title span {
-    color:var(--red);
-}
-
-.subtitle {
-    margin-top:25px;
-    font-family:'Playfair Display',serif;
-    font-size:clamp(13px,2vw,19px);
     letter-spacing:5px;
-    font-style:italic;
-    color:var(--gold);
+    color:#999;
+    margin-bottom:20px;
+}
 
+.label-big {
+    font-family:'Anton',sans-serif;
+    font-size:clamp(45px,8vw,105px);
+    line-height:.9;
+    text-transform:uppercase;
     opacity:0;
-    transition:1s;
+    transform:translateY(35px);
 }
 
-.subtitle.show {
-    opacity:1;
+.label-big span {
+    color:#999;
 }
 
-/* MESSAGES */
+.label-desc {
+    margin-top:25px;
+    font-size:10px;
+    letter-spacing:4px;
+    color:#888;
+    opacity:0;
+}
 
-.message {
+.center-text {
     position:absolute;
-    z-index:12;
-    width:100%;
-    padding:20px;
-
     top:50%;
     left:50%;
     transform:translate(-50%,-50%);
-
-    font-family:'Anton',sans-serif;
-    font-size:clamp(38px,10vw,115px);
+    width:100%;
     text-align:center;
-    line-height:.95;
-    letter-spacing:1px;
-
-    opacity:0;
+    z-index:9;
     pointer-events:none;
 }
 
-.message.show {
-    opacity:1;
-    animation:messageIn .45s cubic-bezier(.16,1,.3,1);
-}
-
-@keyframes messageIn {
-    0% {
-        opacity:0;
-        filter:blur(20px);
-        transform:translate(-50%,-50%) scale(1.5);
-    }
-    60% {
-        opacity:1;
-        transform:translate(-50%,-50%) scale(.95);
-    }
-    100% {
-        opacity:1;
-        filter:blur(0);
-        transform:translate(-50%,-50%) scale(1);
-    }
-}
-
-.message .gold {
-    color:var(--gold);
-}
-
-.message .red {
-    color:var(--red);
-}
-
-/* FLOATING WORDS */
-
-.float-word {
-    position:absolute;
+.big-text {
     font-family:'Anton',sans-serif;
-    font-size:clamp(30px,6vw,75px);
-    color:rgba(197,164,109,.35);
+    font-size:clamp(55px,13vw,170px);
+    line-height:.9;
+    letter-spacing:-3px;
     opacity:0;
-    z-index:2;
-    pointer-events:none;
+    filter:blur(15px);
 }
 
-.float-word.active {
-    animation:floatWord 2s ease forwards;
+.big-text span {
+    color:#aeb3ba;
 }
 
-@keyframes floatWord {
-    0% {
-        opacity:0;
-        transform:translateY(50px) rotate(-10deg);
-    }
-    30% {
-        opacity:.7;
-    }
-    100% {
-        opacity:0;
-        transform:translateY(-80px) rotate(10deg);
-    }
+.small-text {
+    font-size:10px;
+    letter-spacing:7px;
+    color:#aaa;
+    margin-top:25px;
+    opacity:0;
 }
 
-.float-one {
-    left:8%;
-    top:35%;
+.final-title {
+    font-family:'Anton',sans-serif;
+    font-size:clamp(65px,15vw,190px);
+    line-height:.85;
+    letter-spacing:-4px;
+    opacity:0;
+    transform:scale(1.4);
+    filter:blur(20px);
 }
 
-.float-two {
-    right:8%;
-    bottom:30%;
+.final-title span {
+    color:#999;
+}
+
+.final-subtitle {
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:clamp(15px,2vw,24px);
+    letter-spacing:7px;
+    margin-top:30px;
+    opacity:0;
+}
+
+header,.scene-label,.center-text {
+    transition:opacity .4s;
+}
+
+footer {
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:25px 5%;
+    z-index:10;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.footer-text {
+    font-size:8px;
+    letter-spacing:3px;
+    color:#777;
+}
+
+.footer-text span {
+    color:#eee;
+}
+
+.counter {
+    font-size:10px;
+    letter-spacing:3px;
+    color:#aaa;
+}
+
+.progress {
+    position:fixed;
+    bottom:0;
+    left:0;
+    height:2px;
+    width:100%;
+    background:#222;
+    z-index:30;
+}
+
+.progress-bar {
+    height:100%;
+    width:0;
+    background:#eee;
+    box-shadow:0 0 15px white;
 }
 
 /* FLASH */
@@ -441,160 +262,87 @@ main {
     inset:0;
     background:white;
     opacity:0;
-    pointer-events:none;
     z-index:40;
-}
-
-.flash.red {
-    background:#b00020;
+    pointer-events:none;
 }
 
 .flash.active {
-    animation:flash .22s ease-out;
+    animation:flash .3s ease-out;
 }
 
 @keyframes flash {
-    0% {opacity:.85}
+    0% {opacity:.8}
     100% {opacity:0}
 }
 
-/* GLITCH */
+/* INTRO */
 
-.glitch {
-    animation:glitch .25s steps(2);
-}
-
-@keyframes glitch {
-    0% {transform:translate(0)}
-    20% {transform:translate(-8px,3px)}
-    40% {transform:translate(8px,-3px)}
-    60% {transform:translate(-4px,1px)}
-    80% {transform:translate(4px,-2px)}
-    100% {transform:translate(0)}
-}
-
-/* PARTICLES */
-
-#particles {
-    position:absolute;
-    inset:0;
-    z-index:1;
-    pointer-events:none;
-}
-
-/* FOOTER */
-
-footer {
-    position:absolute;
-    bottom:0;
-    left:0;
-    width:100%;
-    z-index:20;
-    padding:25px 5%;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.footer-left,.footer-right {
-    font-size:8px;
-    letter-spacing:3px;
-    color:#777;
-}
-
-.footer-left span {
-    color:var(--gold);
-}
-
-.progress {
-    position:fixed;
-    height:2px;
-    bottom:0;
-    left:0;
-    width:100%;
-    background:#222;
-    z-index:50;
-}
-
-.progress-bar {
-    width:0;
-    height:100%;
-    background:var(--gold);
-    box-shadow:0 0 15px var(--gold);
-}
-
-/* START */
-
-.start {
+.intro {
     position:fixed;
     inset:0;
-    background:#080808;
     z-index:100;
+    background:#030303;
     display:flex;
+    flex-direction:column;
     justify-content:center;
     align-items:center;
-    flex-direction:column;
     transition:1s;
 }
 
-.start.hide {
+.intro.hide {
     opacity:0;
     visibility:hidden;
 }
 
-.start-title {
+.intro-logo {
     font-family:'Anton',sans-serif;
-    font-size:clamp(70px,14vw,150px);
-    letter-spacing:-2px;
+    font-size:clamp(65px,13vw,130px);
+    letter-spacing:3px;
 }
 
-.start-title span {
-    color:var(--red);
+.intro-logo span {
+    color:#999;
 }
 
-.start-caption {
+.intro-caption {
     font-size:9px;
     letter-spacing:7px;
-    color:var(--gold);
-    margin-top:15px;
+    color:#777;
+    margin-top:10px;
 }
 
 .enter {
     margin-top:55px;
-    padding:18px 35px;
+    padding:17px 35px;
     background:transparent;
-    border:1px solid var(--gold);
-    color:var(--gold);
-    letter-spacing:4px;
+    color:white;
+    border:1px solid rgba(255,255,255,.4);
     font-size:9px;
+    letter-spacing:4px;
     cursor:pointer;
-    transition:.4s;
+    transition:.3s;
 }
 
 .enter:hover {
-    background:var(--gold);
+    background:white;
     color:black;
-    box-shadow:0 0 35px rgba(197,164,109,.3);
 }
 
-.start-note {
+.intro-note {
+    margin-top:20px;
     font-size:8px;
     letter-spacing:3px;
     color:#555;
-    margin-top:20px;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:600px) {
+@media(max-width:650px) {
 
     header {
-        padding:22px 6%;
+        padding:23px 6%;
     }
 
-    .brand {
-        font-size:18px;
+    .logo {
+        font-size:19px;
     }
 
     .header-info {
@@ -602,29 +350,26 @@ footer {
         letter-spacing:1px;
     }
 
-    .watch-stage {
-        width:100vw;
+    .scene-label {
+        left:7%;
+        top:22%;
+        transform:none;
     }
 
-    .title {
-        font-size:22vw;
+    .label-big {
+        font-size:55px;
     }
 
-    .eyebrow {
-        letter-spacing:5px;
-    }
-
-    .subtitle {
-        letter-spacing:3px;
+    .label-desc {
+        font-size:8px;
     }
 
     footer {
         padding:20px 6%;
     }
 
-    .footer-left,.footer-right {
+    .footer-text,.counter {
         font-size:7px;
-        letter-spacing:1px;
     }
 
 }
@@ -634,32 +379,31 @@ footer {
 
 <body>
 
-<div class="bg" id="bg"></div>
-<div class="grid"></div>
-<div class="grain"></div>
+<div id="scene"></div>
 
-<canvas id="particles"></canvas>
+<div class="vignette"></div>
+<div class="noise"></div>
 
 <div class="flash" id="flash"></div>
 
 <!-- INTRO -->
 
-<div class="start" id="start">
+<div class="intro" id="intro">
 
-    <div class="start-title">
+    <div class="intro-logo">
         CHRON<span>EX</span>
     </div>
 
-    <div class="start-caption">
-        LE TEMPS CHANGE.
+    <div class="intro-caption">
+        UNE NOUVELLE DIMENSION DU TEMPS
     </div>
 
     <button class="enter" id="enter">
-        ENTRER DANS L'UNIVERS →
+        DÉCOUVRIR CHRONEX →
     </button>
 
-    <div class="start-note">
-        EXPÉRIENCE AUDIOVISUELLE
+    <div class="intro-note">
+        EXPÉRIENCE AUDIOVISUELLE · SON ACTIVÉ
     </div>
 
 </div>
@@ -670,189 +414,633 @@ footer {
 
 <header>
 
-    <div class="brand">CHRONEX.</div>
+    <div class="logo">CHRONEX.</div>
 
     <div class="header-info">
-        L'ART DU TEMPS — <span style="color:#c5a46d">001</span>
+        L'ART DU TEMPS <span>· 001</span>
     </div>
 
 </header>
 
-<main>
+<!-- SIDE TEXT -->
 
-    <div class="watch-stage" id="watchStage">
+<div class="scene-label" id="sideLabel">
 
-        <div class="ring"></div>
-        <div class="ring two"></div>
-
-        <div class="watch">
-
-            <div class="watch-center"></div>
-            <div class="hand"></div>
-            <div class="hand second"></div>
-
-            <div class="watch-number">XX · XX · XX</div>
-
-        </div>
-
+    <div class="label-small" id="labelSmall">
+        OBJET N° 001
     </div>
 
-    <div class="float-word float-one" id="floatOne">
-        TEMPS.
+    <div class="label-big" id="labelBig">
+        LE TEMPS<br><span>CHANGE.</span>
     </div>
 
-    <div class="float-word float-two" id="floatTwo">
-        STYLE.
+    <div class="label-desc" id="labelDesc">
+        UNE AUTRE VISION DE L'HORLOGERIE
     </div>
 
-    <div class="content">
+</div>
 
-        <div class="eyebrow" id="eyebrow">
-            UNE AUTRE VISION DU TEMPS
-        </div>
+<!-- CENTER TEXT -->
 
-        <h1 class="title" id="title">
-            CHRON<span>EX</span>
-        </h1>
+<div class="center-text">
 
-        <div class="subtitle" id="subtitle">
-            L'ÉLÉGANCE N'A PAS DE LIMITES.
-        </div>
-
+    <div class="big-text" id="bigText">
+        PLUS QU'UNE<br><span>MONTRE.</span>
     </div>
 
-    <div class="message" id="message"></div>
+    <div class="small-text" id="smallText">
+        UNE EXPRESSION DE SOI.
+    </div>
 
-</main>
+</div>
+
+<!-- FINAL -->
+
+<div class="center-text" id="finalScreen" style="display:none">
+
+    <div class="final-title" id="finalTitle">
+        CHRON<span>EX</span>
+    </div>
+
+    <div class="final-subtitle" id="finalSubtitle">
+        IS COMING.
+    </div>
+
+</div>
 
 <footer>
 
-    <div class="footer-left">
+    <div class="footer-text">
         <span>CHRONEX®</span> — EST. 2026
     </div>
 
-    <div class="footer-right" id="counter">
+    <div class="counter" id="counter">
         00:00
     </div>
 
 </footer>
 
 <div class="progress">
-    <div class="progress-bar" id="progress"></div>
+    <div class="progress-bar" id="progressBar"></div>
 </div>
 
-<script>
+<script type="module">
 
-/* ELEMENTS */
-
-const music = document.getElementById('music');
-const enter = document.getElementById('enter');
-const start = document.getElementById('start');
-
-const title = document.getElementById('title');
-const subtitle = document.getElementById('subtitle');
-const eyebrow = document.getElementById('eyebrow');
-
-const message = document.getElementById('message');
-
-const watchStage = document.getElementById('watchStage');
-
-const flash = document.getElementById('flash');
-const bg = document.getElementById('bg');
-
-const progress = document.getElementById('progress');
-const counter = document.getElementById('counter');
-
-const floatOne = document.getElementById('floatOne');
-const floatTwo = document.getElementById('floatTwo');
-
-let audioContext;
-let analyser;
-let source;
-let data;
-
-let playing = false;
-let currentScene = -1;
-let lastBeat = 0;
-
-const duration = 16.997;
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 
-/* AUDIO */
+/* =====================================
+   THREE.JS INITIALIZATION
+===================================== */
 
-function setupAudio() {
+const container = document.getElementById('scene');
 
-    if(audioContext) return;
+const scene = new THREE.Scene();
 
-    audioContext = new (
-        window.AudioContext ||
-        window.webkitAudioContext
-    )();
+scene.background = new THREE.Color(0x050505);
 
-    analyser = audioContext.createAnalyser();
+const camera = new THREE.PerspectiveCamera(
+    38,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    100
+);
 
-    analyser.fftSize = 256;
-    analyser.smoothingTimeConstant = .55;
+camera.position.set(0,0,10);
 
-    source = audioContext.createMediaElementSource(music);
+const renderer = new THREE.WebGLRenderer({
+    antialias:true,
+    alpha:false
+});
 
-    source.connect(analyser);
-    analyser.connect(audioContext.destination);
+renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+);
 
-    data = new Uint8Array(analyser.frequencyBinCount);
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio,2)
+);
+
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+container.appendChild(renderer.domElement);
+
+
+/* REFLECTION ENVIRONMENT */
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+
+const environment = pmrem.fromScene(
+    new RoomEnvironment(),
+    0.04
+).texture;
+
+scene.environment = environment;
+
+
+/* POST PROCESSING */
+
+const composer = new EffectComposer(renderer);
+
+composer.addPass(new RenderPass(scene,camera));
+
+const bloom = new UnrealBloomPass(
+    new THREE.Vector2(
+        window.innerWidth,
+        window.innerHeight
+    ),
+    0.65,
+    0.55,
+    0.8
+);
+
+composer.addPass(bloom);
+
+
+/* LIGHTS */
+
+const ambient = new THREE.AmbientLight(
+    0xffffff,
+    1.5
+);
+
+scene.add(ambient);
+
+function areaLight(color,intensity,x,y,z) {
+
+    const light = new THREE.PointLight(
+        color,
+        intensity,
+        30
+    );
+
+    light.position.set(x,y,z);
+
+    scene.add(light);
+
+    return light;
+
+}
+
+const lightOne = areaLight(0xffffff,120,-5,5,5);
+const lightTwo = areaLight(0x999999,100,5,-3,4);
+const lightThree = areaLight(0xffffff,80,0,5,-5);
+
+
+/* =====================================
+   MATERIALS
+===================================== */
+
+const chrome = new THREE.MeshPhysicalMaterial({
+
+    color:0xdce0e5,
+
+    metalness:1,
+
+    roughness:0.12,
+
+    clearcoat:1,
+
+    clearcoatRoughness:0.05,
+
+    envMapIntensity:2
+
+});
+
+const darkMetal = new THREE.MeshPhysicalMaterial({
+
+    color:0x17191d,
+
+    metalness:0.95,
+
+    roughness:0.23,
+
+    envMapIntensity:1.8
+
+});
+
+const blackMaterial = new THREE.MeshPhysicalMaterial({
+
+    color:0x080808,
+
+    metalness:0.8,
+
+    roughness:0.18
+
+});
+
+const redMaterial = new THREE.MeshPhysicalMaterial({
+
+    color:0x870015,
+
+    metalness:0.7,
+
+    roughness:0.2
+
+});
+
+
+/* =====================================
+   WATCH GROUP
+===================================== */
+
+const watch = new THREE.Group();
+
+scene.add(watch);
+
+
+/* WATCH CASE */
+
+const caseGeometry = new THREE.CylinderGeometry(
+    1.7,
+    1.7,
+    0.38,
+    96
+);
+
+const caseMesh = new THREE.Mesh(
+    caseGeometry,
+    chrome
+);
+
+caseMesh.rotation.x=Math.PI/2;
+
+watch.add(caseMesh);
+
+
+/* INNER DIAL */
+
+const dial = new THREE.Mesh(
+
+    new THREE.CylinderGeometry(
+        1.48,
+        1.48,
+        0.08,
+        96
+    ),
+
+    blackMaterial
+
+);
+
+dial.rotation.x=Math.PI/2;
+dial.position.z=.23;
+
+watch.add(dial);
+
+
+/* OUTER RING */
+
+const bezel = new THREE.Mesh(
+
+    new THREE.TorusGeometry(
+        1.68,
+        .09,
+        16,
+        100
+    ),
+
+    chrome
+
+);
+
+watch.add(bezel);
+
+
+/* INNER RING */
+
+const innerRing = new THREE.Mesh(
+
+    new THREE.TorusGeometry(
+        1.43,
+        .018,
+        12,
+        100
+    ),
+
+    chrome
+
+);
+
+innerRing.position.z=.29;
+
+watch.add(innerRing);
+
+
+/* WATCH MARKERS */
+
+const markers = new THREE.Group();
+
+for(let i=0;i<60;i++) {
+
+    const angle=(i/60)*Math.PI*2;
+
+    const major=i%5===0;
+
+    const marker=new THREE.Mesh(
+
+        new THREE.BoxGeometry(
+            major?.035:.012,
+            major?.18:.07,
+            .025
+        ),
+
+        chrome
+
+    );
+
+    const radius=1.28;
+
+    marker.position.set(
+        Math.sin(angle)*radius,
+        Math.cos(angle)*radius,
+        .32
+    );
+
+    marker.rotation.z=-angle;
+
+    markers.add(marker);
+
+}
+
+watch.add(markers);
+
+
+/* HANDS */
+
+function makeHand(length,width,material) {
+
+    const hand=new THREE.Mesh(
+
+        new THREE.BoxGeometry(
+            width,
+            length,
+            .025
+        ),
+
+        material
+
+    );
+
+    hand.position.y=length/2;
+
+    return hand;
+
+}
+
+const handGroup=new THREE.Group();
+
+handGroup.position.z=.37;
+
+const hourHand=makeHand(
+    .75,.055,chrome
+);
+
+const minuteHand=makeHand(
+    1.05,.035,chrome
+);
+
+const secondHand=makeHand(
+    1.18,.012,redMaterial
+);
+
+handGroup.add(hourHand);
+handGroup.add(minuteHand);
+handGroup.add(secondHand);
+
+watch.add(handGroup);
+
+
+/* CENTRAL HUB */
+
+const hub=new THREE.Mesh(
+
+    new THREE.SphereGeometry(.09,32,32),
+
+    chrome
+
+);
+
+hub.position.z=.42;
+
+watch.add(hub);
+
+
+/* =====================================
+   BRACELET
+===================================== */
+
+const bracelet=new THREE.Group();
+
+watch.add(bracelet);
+
+for(let side of [-1,1]) {
+
+    for(let i=0;i<8;i++) {
+
+        const link=new THREE.Mesh(
+
+            new THREE.BoxGeometry(
+                .48,.29,.25
+            ),
+
+            chrome
+
+        );
+
+        link.position.set(
+            side*(.15+i*.02),
+            side*(1.85+i*.31),
+            0
+        );
+
+        link.rotation.z=side*.12;
+
+        bracelet.add(link);
+
+    }
 
 }
 
 
-/* SCENES SYNCHRONISÉES */
+/* =====================================
+   LIQUID CHROME OBJECT
+===================================== */
 
-const scenes = [
+const liquidGroup=new THREE.Group();
 
-    {time:0,type:'intro'},
+scene.add(liquidGroup);
 
-    {time:0.85,type:'text',
-    text:'LE TEMPS<br>N’ATTEND PERSONNE.'},
+const liquidGeometry=new THREE.IcosahedronGeometry(
+    1.8,
+    5
+);
 
-    {time:1.85,type:'text',
-    text:'ET TOI<br><span class="gold">NON PLUS.</span>'},
+const liquidMaterial=new THREE.MeshPhysicalMaterial({
 
-    {time:3.15,type:'watch'},
+    color:0xe3e6ec,
 
-    {time:4.37,type:'text',
-    text:'PLUS QU’UNE<br><span class="gold">MONTRE.</span>'},
+    metalness:1,
 
-    {time:5.99,type:'text',
-    text:'UNE<br>ATTITUDE.'},
+    roughness:.08,
 
-    {time:6.59,type:'watch'},
+    clearcoat:1,
 
-    {time:7.62,type:'text',
-    text:'TON TEMPS.<br><span class="gold">TES RÈGLES.</span>'},
+    envMapIntensity:2.5,
 
-    {time:9.23,type:'text',
-    text:'LE STYLE<br>N’A PAS DE LIMITES.'},
+    flatShading:false
 
-    {time:10.81,type:'watch'},
+});
 
-    {time:12.02,type:'text',
-    text:'L’ATTENTE<br>TOUCHE À SA FIN.'},
+const liquid=new THREE.Mesh(
+    liquidGeometry,
+    liquidMaterial
+);
 
-    {time:13.22,type:'reveal'},
-
-    {time:14.05,type:'final'},
-
-    {time:15.26,type:'ending'}
-
-];
+liquidGroup.add(liquid);
 
 
-/* FLASH */
+/* LIQUID ORBIT PARTICLES */
 
-function flashScreen(red=false) {
+const orbitGroup=new THREE.Group();
 
-    flash.className='flash';
+scene.add(orbitGroup);
 
-    if(red) flash.classList.add('red');
+for(let i=0;i<28;i++) {
+
+    const particle=new THREE.Mesh(
+
+        new THREE.SphereGeometry(
+            Math.random()*.035+.015,
+            12,
+            12
+        ),
+
+        chrome
+
+    );
+
+    const angle=Math.random()*Math.PI*2;
+
+    const radius=2.2+Math.random()*.7;
+
+    particle.position.set(
+        Math.cos(angle)*radius,
+        Math.sin(angle)*radius,
+        (Math.random()-.5)*1.5
+    );
+
+    orbitGroup.add(particle);
+
+}
+
+
+/* =====================================
+   INITIAL POSITIONS
+===================================== */
+
+watch.scale.setScalar(0.001);
+
+watch.rotation.set(.7,0,-.4);
+
+liquidGroup.visible=true;
+
+watch.visible=false;
+
+
+/* =====================================
+   AUDIO
+===================================== */
+
+const music=document.getElementById('music');
+
+let audioContext;
+let analyser;
+let source;
+let audioData;
+
+let playing=false;
+
+function initializeAudio() {
+
+    if(audioContext)return;
+
+    audioContext=new (
+        window.AudioContext ||
+        window.webkitAudioContext
+    )();
+
+    analyser=audioContext.createAnalyser();
+
+    analyser.fftSize=256;
+
+    analyser.smoothingTimeConstant=.65;
+
+    source=audioContext.createMediaElementSource(music);
+
+    source.connect(analyser);
+
+    analyser.connect(audioContext.destination);
+
+    audioData=new Uint8Array(
+        analyser.frequencyBinCount
+    );
+
+}
+
+function getBass() {
+
+    if(!analyser)return 0;
+
+    analyser.getByteFrequencyData(audioData);
+
+    let total=0;
+
+    for(let i=0;i<15;i++) {
+
+        total+=audioData[i];
+
+    }
+
+    return total/15/255;
+
+}
+
+
+/* =====================================
+   INTERFACE
+===================================== */
+
+const flash=document.getElementById('flash');
+
+const intro=document.getElementById('intro');
+
+const labelBig=document.getElementById('labelBig');
+const labelDesc=document.getElementById('labelDesc');
+const labelSmall=document.getElementById('labelSmall');
+
+const bigText=document.getElementById('bigText');
+const smallText=document.getElementById('smallText');
+
+const finalScreen=document.getElementById('finalScreen');
+const finalTitle=document.getElementById('finalTitle');
+const finalSubtitle=document.getElementById('finalSubtitle');
+
+const progressBar=document.getElementById('progressBar');
+const counter=document.getElementById('counter');
+
+
+function flashScreen() {
+
+    flash.classList.remove('active');
 
     void flash.offsetWidth;
 
@@ -861,310 +1049,440 @@ function flashScreen(red=false) {
 }
 
 
-/* GLITCH */
+/* TEXT ANIMATION */
 
-function glitch() {
+function showSideText(title,desc) {
 
-    document.body.classList.remove('glitch');
+    gsap.to(
+        [labelBig,labelDesc],
+        {
+            opacity:0,
+            y:25,
+            duration:.2
+        }
+    );
 
-    void document.body.offsetWidth;
+    labelBig.innerHTML=title;
 
-    document.body.classList.add('glitch');
+    labelDesc.innerHTML=desc;
 
-}
+    gsap.to(
+        labelBig,
+        {
+            opacity:1,
+            y:0,
+            duration:.55,
+            delay:.1,
+            ease:'power3.out'
+        }
+    );
 
-
-/* FLOATING WORDS */
-
-function floatWords() {
-
-    floatOne.classList.remove('active');
-    floatTwo.classList.remove('active');
-
-    void floatOne.offsetWidth;
-
-    floatOne.classList.add('active');
-    floatTwo.classList.add('active');
-
-}
-
-
-/* SCENE ENGINE */
-
-function changeScene(index) {
-
-    if(index===currentScene) return;
-
-    currentScene=index;
-
-    const scene=scenes[index];
-
-    message.classList.remove('show');
-
-    title.classList.remove('show');
-    subtitle.classList.remove('show');
-    eyebrow.classList.remove('show');
-
-    if(scene.type==='intro') {
-
-        watchStage.classList.remove('show');
-
-    }
-
-    if(scene.type==='text') {
-
-        message.innerHTML=scene.text;
-
-        message.classList.add('show');
-
-        glitch();
-
-        floatWords();
-
-    }
-
-    if(scene.type==='watch') {
-
-        message.innerHTML='';
-
-        watchStage.classList.add('show');
-
-        watchStage.classList.remove('pulse');
-
-        void watchStage.offsetWidth;
-
-        watchStage.classList.add('pulse');
-
-        flashScreen();
-
-    }
-
-    if(scene.type==='reveal') {
-
-        message.innerHTML='';
-
-        watchStage.classList.remove('show');
-
-        flashScreen(true);
-
-        title.classList.add('show');
-        eyebrow.classList.add('show');
-
-        setTimeout(()=>{
-            subtitle.classList.add('show');
-        },350);
-
-        glitch();
-
-    }
-
-    if(scene.type==='final') {
-
-        flashScreen();
-
-        message.innerHTML=`
-        <span style="font-family:Anton">
-        CHRONEX
-        </span>
-        `;
-
-        message.classList.add('show');
-
-        title.classList.remove('show');
-        subtitle.classList.remove('show');
-
-    }
-
-    if(scene.type==='ending') {
-
-        flashScreen(true);
-
-        message.innerHTML=`
-        <span style="
-        color:#c5a46d;
-        font-family:Anton;
-        font-size:1.1em;
-        ">
-        CHRONEX<br>
-        IS COMING
-        </span>
-        `;
-
-        message.classList.add('show');
-
-    }
+    gsap.to(
+        labelDesc,
+        {
+            opacity:1,
+            y:0,
+            duration:.7,
+            delay:.3
+        }
+    );
 
 }
 
 
-/* BASS ANALYSIS */
+function showCenterText(title,subtitle) {
 
-function getBass() {
+    gsap.to(
+        [bigText,smallText],
+        {
+            opacity:0,
+            filter:'blur(15px)',
+            duration:.2
+        }
+    );
 
-    if(!analyser) return 0;
+    bigText.innerHTML=title;
 
-    analyser.getByteFrequencyData(data);
+    smallText.innerHTML=subtitle;
 
-    let sum=0;
+    gsap.fromTo(
+        bigText,
+        {
+            opacity:0,
+            scale:1.5,
+            filter:'blur(20px)'
+        },
+        {
+            opacity:1,
+            scale:1,
+            filter:'blur(0px)',
+            duration:.6,
+            ease:'power4.out'
+        }
+    );
 
-    for(let i=0;i<14;i++) {
-
-        sum+=data[i];
-
-    }
-
-    return sum/14/255;
-
-}
-
-
-/* PARTICLES */
-
-const canvas=document.getElementById('particles');
-const ctx=canvas.getContext('2d');
-
-let particles=[];
-
-function resize() {
-
-    canvas.width=window.innerWidth;
-    canvas.height=window.innerHeight;
-
-}
-
-window.addEventListener('resize',resize);
-
-resize();
-
-class Particle {
-
-    constructor() {
-
-        this.reset();
-
-    }
-
-    reset() {
-
-        this.x=Math.random()*canvas.width;
-        this.y=Math.random()*canvas.height;
-
-        this.size=Math.random()*2;
-        this.speed=Math.random()*.8+.2;
-
-        this.alpha=Math.random()*.5;
-
-    }
-
-    update(bass) {
-
-        this.y-=this.speed*(1+bass*5);
-
-        if(this.y<0) this.reset();
-
-    }
-
-    draw() {
-
-        ctx.fillStyle=
-        `rgba(197,164,109,${this.alpha})`;
-
-        ctx.beginPath();
-
-        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
-
-        ctx.fill();
-
-    }
-
-}
-
-for(let i=0;i<100;i++) {
-
-    particles.push(new Particle());
-
-}
-
-function animateParticles(bass) {
-
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    particles.forEach(p=>{
-
-        p.update(bass);
-        p.draw();
-
-    });
+    gsap.to(
+        smallText,
+        {
+            opacity:1,
+            duration:.8,
+            delay:.2
+        }
+    );
 
 }
 
 
-/* AUDIO REACTION */
+/* =====================================
+   TIMELINE
+===================================== */
 
-function audioEffects(bass) {
+/*
+Les changements de scène suivent les accents
+mesurés dans Carnival.mp3.
+*/
 
-    const scale=1+bass*.10;
+const scenes=[
 
-    watchStage.style.filter=
-    `drop-shadow(0 0 ${bass*45}px rgba(197,164,109,.7))`;
+    {
+        time:0,
+        action:()=>{
 
-    const now=performance.now();
+            watch.visible=false;
 
-    if(bass>.67 && now-lastBeat>450) {
+            liquidGroup.visible=true;
 
-        watchStage.classList.remove('pulse');
+            liquidGroup.scale.setScalar(.01);
 
-        void watchStage.offsetWidth;
+            gsap.to(
+                liquidGroup.scale,
+                {
+                    x:1,
+                    y:1,
+                    z:1,
+                    duration:1.4,
+                    ease:'elastic.out(1,.5)'
+                }
+            );
 
-        watchStage.classList.add('pulse');
+            gsap.to(
+                camera.position,
+                {
+                    z:6,
+                    duration:2
+                }
+            );
 
-        lastBeat=now;
+        }
+    },
 
+    {
+        time:.85,
+        action:()=>{
+
+            showSideText(
+                'QUELQUE<br>CHOSE<br><span>SE PRÉPARE.</span>',
+                'LE TEMPS N’ATTEND PAS.'
+            );
+
+        }
+    },
+
+    {
+        time:1.85,
+        action:()=>{
+
+            flashScreen();
+
+            gsap.to(
+                liquid.scale,
+                {
+                    x:1.6,
+                    y:.55,
+                    z:1.3,
+                    duration:.15,
+                    yoyo:true,
+                    repeat:1
+                }
+            );
+
+            showCenterText(
+                'LE TEMPS<br>CHANGE.',
+                'ET LES RÈGLES AUSSI.'
+            );
+
+        }
+    },
+
+    {
+        time:3.15,
+        action:()=>{
+
+            bigText.style.opacity=0;
+            smallText.style.opacity=0;
+
+            liquidGroup.visible=false;
+
+            watch.visible=true;
+
+            watch.scale.setScalar(.01);
+
+            gsap.to(
+                watch.scale,
+                {
+                    x:1,
+                    y:1,
+                    z:1,
+                    duration:1,
+                    ease:'back.out(1.5)'
+                }
+            );
+
+            gsap.to(
+                watch.rotation,
+                {
+                    x:.2,
+                    y:0,
+                    z:0,
+                    duration:1.5,
+                    ease:'power3.out'
+                }
+            );
+
+            flashScreen();
+
+        }
+    },
+
+    {
+        time:4.37,
+        action:()=>{
+
+            showSideText(
+                'PLUS<br>QU’UNE<br><span>MONTRE.</span>',
+                'UNE EXPRESSION DE SOI.'
+            );
+
+            gsap.to(
+                camera.position,
+                {
+                    z:5.5,
+                    duration:.6
+                }
+            );
+
+        }
+    },
+
+    {
+        time:5.99,
+        action:()=>{
+
+            flashScreen();
+
+            showCenterText(
+                'UNE<br>ATTITUDE.',
+                'UNE IDENTITÉ. UNE SIGNATURE.'
+            );
+
+        }
+    },
+
+    {
+        time:6.59,
+        action:()=>{
+
+            watch.visible=false;
+
+            liquidGroup.visible=true;
+
+            liquid.scale.set(1.7,.6,1.7);
+
+            gsap.to(
+                liquid.scale,
+                {
+                    x:.5,
+                    y:1.8,
+                    z:.5,
+                    duration:.22,
+                    yoyo:true,
+                    repeat:1
+                }
+            );
+
+            gsap.to(
+                liquid.rotation,
+                {
+                    x:4,
+                    y:5,
+                    z:3,
+                    duration:1
+                }
+            );
+
+            flashScreen();
+
+        }
+    },
+
+    {
+        time:7.62,
+        action:()=>{
+
+            showSideText(
+                'TON TEMPS.<br><span>TES RÈGLES.</span>',
+                'FAIS-EN TA SIGNATURE.'
+            );
+
+        }
+    },
+
+    {
+        time:9.23,
+        action:()=>{
+
+            showCenterText(
+                'L’ÉLÉGANCE<br>N’A PAS DE LIMITES.',
+                'REPENSER LE TEMPS.'
+            );
+
+            gsap.to(
+                camera.position,
+                {
+                    z:4.8,
+                    duration:.8
+                }
+            );
+
+        }
+    },
+
+    {
+        time:10.81,
+        action:()=>{
+
+            liquidGroup.visible=false;
+
+            watch.visible=true;
+
+            gsap.to(
+                watch.rotation,
+                {
+                    x:0,
+                    y:Math.PI*2,
+                    z:0,
+                    duration:1.2,
+                    ease:'power2.inOut'
+                }
+            );
+
+            flashScreen();
+
+        }
+    },
+
+    {
+        time:12.02,
+        action:()=>{
+
+            showCenterText(
+                'L’ATTENTE<br>TOUCHE À SA FIN.',
+                'UNE NOUVELLE HISTOIRE COMMENCE.'
+            );
+
+        }
+    },
+
+    {
+        time:13.22,
+        action:()=>{
+
+            flashScreen();
+
+            gsap.to(
+                camera.position,
+                {
+                    z:8,
+                    duration:.4
+                }
+            );
+
+            gsap.to(
+                watch.scale,
+                {
+                    x:0,
+                    y:0,
+                    z:0,
+                    duration:.35
+                }
+            );
+
+        }
+    },
+
+    {
+        time:14.05,
+        action:()=>{
+
+            finalScreen.style.display='block';
+
+            gsap.fromTo(
+                finalTitle,
+                {
+                    opacity:0,
+                    scale:1.8,
+                    filter:'blur(30px)'
+                },
+                {
+                    opacity:1,
+                    scale:1,
+                    filter:'blur(0px)',
+                    duration:.65,
+                    ease:'power4.out'
+                }
+            );
+
+            gsap.to(
+                finalSubtitle,
+                {
+                    opacity:1,
+                    duration:.8,
+                    delay:.35
+                }
+            );
+
+        }
+    },
+
+    {
+        time:15.26,
+        action:()=>{
+
+            flashScreen();
+
+            gsap.fromTo(
+                finalTitle,
+                {
+                    x:-10
+                },
+                {
+                    x:10,
+                    duration:.06,
+                    repeat:5,
+                    yoyo:true
+                }
+            );
+
+        }
     }
 
-}
+];
 
+let currentScene=-1;
 
-/* START */
+function updateTimeline(time) {
 
-enter.addEventListener('click',async()=>{
-
-    try {
-
-        setupAudio();
-
-        await audioContext.resume();
-
-        music.currentTime=0;
-
-        await music.play();
-
-        playing=true;
-
-        start.classList.add('hide');
-
-        requestAnimationFrame(update);
-
-    } catch(e) {
-
-        alert("Impossible de lancer la musique. Vérifie le fichier Carnival.mp3.");
-
-    }
-
-});
-
-
-/* MAIN LOOP */
-
-function update() {
-
-    if(!playing) return;
-
-    const time=music.currentTime;
-
-    const bass=getBass();
-
-    let index=0;
+    let index=-1;
 
     for(let i=0;i<scenes.length;i++) {
 
@@ -1176,48 +1494,218 @@ function update() {
 
     }
 
-    changeScene(index);
+    if(index!==currentScene && index>=0) {
 
-    audioEffects(bass);
+        currentScene=index;
 
-    animateParticles(bass);
+        scenes[index].action();
 
-    progress.style.width=
-    Math.min(time/duration*100,100)+'%';
-
-    counter.textContent=
-    '00:'+String(Math.floor(time)).padStart(2,'0');
-
-    bg.style.transform=
-    `scale(${1+bass*.025})`;
-
-    requestAnimationFrame(update);
+    }
 
 }
 
 
-/* END */
+/* =====================================
+   BEAT REACTION
+===================================== */
+
+let lastBeat=0;
+
+function reactToMusic(bass) {
+
+    const now=performance.now();
+
+    if(bass>.68 && now-lastBeat>300) {
+
+        lastBeat=now;
+
+        const target=watch.visible ? watch : liquidGroup;
+
+        gsap.fromTo(
+            target.scale,
+            {
+                x:target.scale.x,
+                y:target.scale.y,
+                z:target.scale.z
+            },
+            {
+                x:target.scale.x*1.035,
+                y:target.scale.y*1.035,
+                z:target.scale.z*1.035,
+                duration:.08,
+                yoyo:true,
+                repeat:1,
+                overwrite:false
+            }
+        );
+
+    }
+
+    bloom.strength=.55+bass*.6;
+
+    lightOne.intensity=120+bass*150;
+
+}
+
+
+/* =====================================
+   START
+===================================== */
+
+document.getElementById('enter').addEventListener(
+    'click',
+    async()=>{
+
+        try {
+
+            initializeAudio();
+
+            await audioContext.resume();
+
+            music.currentTime=0;
+
+            await music.play();
+
+            playing=true;
+
+            intro.classList.add('hide');
+
+            requestAnimationFrame(animate);
+
+        } catch(error) {
+
+            alert(
+                'Impossible de lancer la musique. Vérifie Carnival.mp3.'
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   ANIMATION LOOP
+===================================== */
+
+let clockTime=0;
+
+function animate() {
+
+    if(!playing)return;
+
+    const time=music.currentTime;
+
+    const bass=getBass();
+
+    clockTime+=.01;
+
+    updateTimeline(time);
+
+    reactToMusic(bass);
+
+    /* LIQUID MOTION */
+
+    if(liquidGroup.visible) {
+
+        liquid.rotation.x+=.003+bass*.025;
+        liquid.rotation.y+=.005+bass*.035;
+
+    }
+
+    /* WATCH MOVEMENT */
+
+    if(watch.visible) {
+
+        watch.rotation.y+=.002+bass*.008;
+
+        handGroup.rotation.z-=.003;
+
+        secondHand.rotation.z-=.025;
+
+        minuteHand.rotation.z-=.001;
+
+    }
+
+    /* ORBIT */
+
+    orbitGroup.rotation.y+=.003;
+
+    /* CAMERA MOTION */
+
+    camera.position.x=
+        Math.sin(clockTime*.25)*.12;
+
+    camera.position.y=
+        Math.cos(clockTime*.2)*.08;
+
+    /* UI */
+
+    progressBar.style.width=
+        Math.min(time/16.997*100,100)+'%';
+
+    counter.textContent=
+        '00:'+String(Math.floor(time)).padStart(2,'0');
+
+    composer.render();
+
+    requestAnimationFrame(animate);
+
+}
+
+
+/* =====================================
+   END
+===================================== */
 
 music.addEventListener('ended',()=>{
 
     playing=false;
 
-    progress.style.width='100%';
+    progressBar.style.width='100%';
 
-    flashScreen(true);
+    finalScreen.style.display='block';
 
-    message.innerHTML=`
-    <span style="
-    font-family:Anton;
-    color:#c5a46d;
-    font-size:1.1em;
-    ">
-    CHRONEX<br>
-    IS COMING
-    </span>
-    `;
+    gsap.to(
+        finalTitle,
+        {
+            opacity:1,
+            scale:1,
+            duration:.5
+        }
+    );
 
-    message.classList.add('show');
+    gsap.to(
+        finalSubtitle,
+        {
+            opacity:1,
+            duration:.5
+        }
+    );
+
+});
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+window.addEventListener('resize',()=>{
+
+    camera.aspect=
+        window.innerWidth/window.innerHeight;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    composer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
 
 });
 
