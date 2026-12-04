@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>CHRONEX — Something Is Coming</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --white: #f5f5f5;
+    --silver: #a9adb3;
+    --dark: #050505;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--dark);
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    position: relative;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at center, #17191d 0%, #090a0c 45%, #020202 100%);
+    z-index: 0;
+}
+
+.noise {
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    opacity: .045;
+    pointer-events: none;
+    z-index: 20;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    animation: noiseMove .2s steps(2) infinite;
+}
+
+@keyframes noiseMove {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(2%,-1%); }
+    50% { transform: translate(-1%,2%); }
+    75% { transform: translate(1%,1%); }
+}
+
+/* GRID */
+
+.grid {
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 65px 65px;
+    transform: perspective(500px) rotateX(65deg) scale(1.5);
+    transform-origin: center;
+    mask-image: linear-gradient(transparent, black 40%, black 70%, transparent);
+    opacity: .5;
+    z-index: 1;
+}
+
+/* LIGHT */
+
+.light {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    background: radial-gradient(circle, rgba(180,190,205,.11), transparent 68%);
+    filter: blur(30px);
+    z-index: 1;
+    transition: opacity .1s;
+}
+
+/* PARTICLES */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* INTERFACE */
+
+.interface {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 35px 6%;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mini-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 6px;
+    font-weight: 800;
+}
+
+.status {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #858585;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 12px white;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .25; }
+}
+
+/* CENTER */
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    padding: 20px;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 8px;
+    color: #999;
+    margin-bottom: 35px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: 1s;
+}
+
+.eyebrow.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(48px, 12vw, 145px);
+    letter-spacing: .07em;
+    line-height: 1;
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #aeb3bb 25%,
+        #ffffff 45%,
+        #555b63 52%,
+        #f5f5f5 75%,
+        #858b94 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 35px rgba(255,255,255,.12));
+    opacity: 0;
+    transform: scale(.8);
+    transition: opacity 1.2s, transform 1.2s;
+}
+
+.main-title.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.main-title::after {
+    content: "CHRONEX";
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,.2);
+    filter: blur(8px);
+    z-index: -1;
+}
+
+.subtitle {
+    margin-top: 35px;
+    font-size: clamp(10px, 1.5vw, 14px);
+    letter-spacing: 8px;
+    color: #b9b9b9;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1s;
+}
+
+.subtitle.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MESSAGE */
+
+.message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    transform: translate(-50%,-50%);
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(19px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-align: center;
+    opacity: 0;
+    transition: .5s;
+    pointer-events: none;
+}
+
+.message.show {
+    opacity: 1;
+    animation: messageIn .65s ease both;
+}
+
+@keyframes messageIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%,-45%) scale(1.1);
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* RING */
+
+.ring {
+    position: absolute;
+    width: min(75vw, 650px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(.8);
+    opacity: 0;
+    transition: 1s;
+    pointer-events: none;
+}
+
+.ring::before,
+.ring::after {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 50%;
+}
+
+.ring::after {
+    inset: 17%;
+}
+
+.ring.show {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1);
+    animation: rotate 35s linear infinite;
+}
+
+@keyframes rotate {
+    to { rotate: 360deg; }
+}
+
+/* SCAN */
+
+.scan {
+    position: fixed;
+    width: 100%;
+    height: 1px;
+    top: 0;
+    left: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+    box-shadow: 0 0 20px rgba(255,255,255,.2);
+    opacity: .3;
+    animation: scan 6s linear infinite;
+    z-index: 3;
+}
+
+@keyframes scan {
+    to { top: 100%; }
+}
+
+/* FLASH */
+
+.flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+}
+
+.flash.active {
+    animation: flash .35s ease-out;
+}
+
+@keyframes flash {
+    0% { opacity: .8; }
+    100% { opacity: 0; }
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.footer-text {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.progress-container {
+    width: 130px;
+    height: 2px;
+    background: #292929;
+    margin-top: 12px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: white;
+    box-shadow: 0 0 10px white;
+}
+
+.timer {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+/* START SCREEN */
+
+.start-screen {
+    position: fixed;
+    inset: 0;
+    background: #030303;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: 1s;
+}
+
+.start-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.start-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 8vw, 70px);
+    font-weight: 900;
+    letter-spacing: 9px;
+    background: linear-gradient(white,#656565);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 20px;
+}
+
+.start-caption {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 5px;
+    margin-bottom: 45px;
+}
+
+.play-button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.5);
+    color: white;
+    padding: 17px 35px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.play-button:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 40px rgba(255,255,255,.25);
+}
+
+.start-note {
+    margin-top: 20px;
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 2px;
+}
+
+/* SOUND CONTROL */
+
+.sound-control {
+    position: fixed;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    writing-mode: vertical-rl;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #777;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    .interface {
+        padding: 25px 6%;
+    }
+
+    .mini-logo {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .status {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .eyebrow {
+        letter-spacing: 5px;
+        font-size: 8px;
+    }
+
+    .subtitle {
+        letter-spacing: 4px;
+        font-size: 9px;
+    }
+
+    .footer-text {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .sound-control {
+        display: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="grid"></div>
+<div class="light" id="light"></div>
+<div class="noise"></div>
+<div class="scan"></div>
+<canvas id="particles"></canvas>
+<div class="flash" id="flash"></div>
+
+<!-- START -->
+
+<div class="start-screen" id="startScreen">
+
+    <div class="start-logo">CHRONEX</div>
+
+    <div class="start-caption">
+        AN UNKNOWN ERA IS APPROACHING
+    </div>
+
+    <button class="play-button" id="playButton">
+        ▶ ENTER THE EXPERIENCE
+    </button>
+
+    <div class="start-note">
+        SOUND ON · FULL EXPERIENCE
+    </div>
+
+</div>
+
+<!-- AUDIO -->
+
+<audio id="music" preload="auto">
+    <source src="Carnival.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN INTERFACE -->
+
+<div class="interface">
+
+    <header class="topbar">
+        <div class="mini-logo">CHRONEX®</div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            SYSTEM INITIALIZED
+        </div>
+    </header>
+
+    <div class="ring" id="ring"></div>
+
+    <main class="center">
+
+        <div class="eyebrow" id="eyebrow">
+            THE WAIT IS ALMOST OVER
+        </div>
+
+        <h1 class="main-title" id="title">
+            CHRONEX
+        </h1>
+
+        <div class="subtitle" id="subtitle">
+            THE NEXT ERA BEGINS
+        </div>
+
+    </main>
+
+    <div class="message" id="message"></div>
+
+    <footer class="footer">
+
+        <div>
+            <div class="footer-text">
+                A NEW ERA IS COMING
+            </div>
+
+            <div class="progress-container">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+
+        <div class="timer" id="timer">
+            00:00 / 00:17
+        </div>
+
+    </footer>
+
+</div>
+
+<div class="sound-control">
+    SOUND EXPERIENCE — CHRONEX
+</div>
+
+<script>
+
+const music = document.getElementById("music");
+const playButton = document.getElementById("playButton");
+const startScreen = document.getElementById("startScreen");
+
+const title = document.getElementById("title");
+const subtitle = document.getElementById("subtitle");
+const eyebrow = document.getElementById("eyebrow");
+const message = document.getElementById("message");
+
+const ring = document.getElementById("ring");
+const flash = document.getElementById("flash");
+const light = document.getElementById("light");
+
+const progress = document.getElementById("progress");
+const timer = document.getElementById("timer");
+
+const DURATION = 17;
+
+let audioContext;
+let analyser;
+let source;
+let dataArray;
+let playing = false;
+let lastFlash = 0;
+
+/* AUDIO INITIALIZATION */
+
+function initializeAudio() {
+
+    if (audioContext) return;
+
+    audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+    )();
+
+    analyser = audioContext.createAnalyser();
+
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.72;
+
+    source = audioContext.createMediaElementSource(music);
+
+    source.connect(analyser);
+    analyser.connect(audioContext.destination);
+
+    dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+}
+
+/* START */
+
+playButton.addEventListener("click", async () => {
+
+    try {
+
+        initializeAudio();
+
+        await audioContext.resume();
+
+        music.currentTime = 0;
+        await music.play();
+
+        playing = true;
+
+        startScreen.classList.add("hide");
+
+        startExperience();
+
+    } catch(error) {
+
+        alert("Impossible de lancer la musique. Vérifie que Carnival.mp3 est dans le même dossier que index.html.");
+
+    }
+
+});
+
+/* EXPERIENCE */
+
+function startExperience() {
+
+    title.classList.remove("show");
+    subtitle.classList.remove("show");
+    eyebrow.classList.remove("show");
+
+    ring.classList.add("show");
+
+    setTimeout(() => {
+        eyebrow.classList.add("show");
+    }, 500);
+
+}
+
+/* TEXT TIMELINE */
+
+const scenes = [
+
+    {
+        time: 0,
+        text: "",
+        type: "intro"
+    },
+
+    {
+        time: 2,
+        text: "SOMETHING IS COMING",
+        type: "message"
+    },
+
+    {
+        time: 4.4,
+        text: "BEYOND EXPECTATIONS",
+        type: "message"
+    },
+
+    {
+        time: 7.2,
+        text: "A NEW ERA",
+        type: "message"
+    },
+
+    {
+        time: 9.8,
+        text: "",
+        type: "reveal"
+    },
+
+    {
+        time: 12.7,
+        text: "IS COMING",
+        type: "final"
+    },
+
+    {
+        time: 15.2,
+        text: "THE NEXT ERA BEGINS",
+        type: "ending"
+    }
+
+];
+
+let currentScene = -1;
+
+function updateScene(time) {
+
+    let index = -1;
+
+    for(let i = 0; i < scenes.length; i++) {
+
+        if(time >= scenes[i].time) {
+            index = i;
+        }
+
+    }
+
+    if(index === currentScene) return;
+
+    currentScene = index;
+
+    const scene = scenes[index];
+
+    message.classList.remove("show");
+
+    title.classList.remove("show");
+    subtitle.classList.remove("show");
+    eyebrow.classList.remove("show");
+
+    if(scene.type === "intro") {
+
+        ring.classList.remove("show");
+
+    }
+
+    if(scene.type === "message") {
+
+        message.textContent = scene.text;
+
+        setTimeout(() => {
+            message.classList.add("show");
+        }, 80);
+
+        ring.classList.add("show");
+
+    }
+
+    if(scene.type === "reveal") {
+
+        message.textContent = "";
+
+        flashScreen();
+
+        title.classList.add("show");
+
+        setTimeout(() => {
+            subtitle.classList.add("show");
+        }, 450);
+
+        ring.classList.add("show");
+
+    }
+
+    if(scene.type === "final") {
+
+        message.textContent = "IS COMING";
+
+        message.classList.add("show");
+
+        title.classList.add("show");
+        subtitle.classList.add("show");
+
+        flashScreen();
+
+    }
+
+    if(scene.type === "ending") {
+
+        message.textContent = scene.text;
+        message.classList.add("show");
+
+        title.classList.add("show");
+        subtitle.classList.add("show");
+
+    }
+
+}
+
+/* FLASH */
+
+function flashScreen() {
+
+    flash.classList.remove("active");
+
+    void flash.offsetWidth;
+
+    flash.classList.add("active");
+
+}
+
+/* PARTICLES */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+class Particle {
+
+    constructor() {
+
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+
+        this.size = Math.random() * 1.8 + .3;
+
+        this.speed = Math.random() * .4 + .1;
+
+        this.opacity = Math.random() * .5 + .1;
+
+    }
+
+    update() {
+
+        this.y -= this.speed;
+
+        if(this.y < 0) {
+            this.y = canvas.height;
+            this.x = Math.random() * canvas.width;
+        }
+
+    }
+
+    draw() {
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(220,230,255,${this.opacity})`;
+
+        ctx.fill();
+
+    }
+
+}
+
+for(let i = 0; i < 120; i++) {
+    particles.push(new Particle());
+}
+
+function animateParticles() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(particle => {
+
+        particle.update();
+        particle.draw();
+
+    });
+
+    requestAnimationFrame(animateParticles);
+
+}
+
+animateParticles();
+
+/* AUDIO REACTIVITY */
+
+function getBass() {
+
+    if(!analyser) return 0;
+
+    analyser.getByteFrequencyData(dataArray);
+
+    let total = 0;
+
+    for(let i = 0; i < 12; i++) {
+        total += dataArray[i];
+    }
+
+    return total / 12 / 255;
+
+}
+
+function audioEffects() {
+
+    if(!playing) {
+        requestAnimationFrame(audioEffects);
+        return;
+    }
+
+    const bass = getBass();
+
+    const intensity = Math.min(bass, 1);
+
+    light.style.opacity = .35 + intensity * 2;
+
+    const scale = 1 + intensity * .035;
+
+    title.style.filter =
+        `drop-shadow(0 0 ${20 + intensity * 60}px rgba(255,255,255,.25))`;
+
+    ring.style.scale = scale;
+
+    if(intensity > .68) {
+
+        const now = performance.now();
+
+        if(now - lastFlash > 500) {
+
+            flashScreen();
+
+            lastFlash = now;
+
+        }
+
+    }
+
+    requestAnimationFrame(audioEffects);
+
+}
+
+audioEffects();
+
+/* MAIN CLOCK */
+
+function update() {
+
+    if(!playing) return;
+
+    const time = music.currentTime;
+
+    const percentage = Math.min(time / DURATION * 100, 100);
+
+    progress.style.width = percentage + "%";
+
+    const current = formatTime(time);
+
+    timer.textContent = current + " / 00:17";
+
+    updateScene(time);
+
+    requestAnimationFrame(update);
+
+}
+
+function formatTime(seconds) {
+
+    const s = Math.floor(seconds);
+
+    return "00:" + String(s).padStart(2,"0");
+
+}
+
+/* END */
+
+music.addEventListener("ended", () => {
+
+    playing = false;
+
+    progress.style.width = "100%";
+
+    message.classList.remove("show");
+
+    message.textContent = "CHRONEX.";
+
+    message.classList.add("show");
+
+    title.classList.add("show");
+
+    subtitle.textContent = "THE FUTURE HAS A NAME.";
+
+    subtitle.classList.add("show");
+
+    flashScreen();
+
+});
+
+/* RESTART ON CLICK */
+
+document.addEventListener("keydown", (event) => {
+
+    if(event.code === "Space" && playing) {
+
+        music.pause();
+        playing = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
