@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#030303">
 <title>CHRONEX — IS COMING</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -39,16 +41,16 @@ body {
 #experience {
   position: fixed;
   inset: 0;
+  overflow: hidden;
   background:
     radial-gradient(ellipse at center, #17191d 0%, #070707 55%, #000 100%);
-  overflow: hidden;
 }
 
 .ambient {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 45%, rgba(155,165,180,.13), transparent 48%);
+    radial-gradient(circle at 50% 48%, rgba(155,165,180,.13), transparent 48%);
   pointer-events: none;
 }
 
@@ -59,8 +61,8 @@ body {
   height: 200%;
   opacity: .035;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
   z-index: 30;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
 }
 
 /* HEADER */
@@ -75,6 +77,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  pointer-events: none;
 }
 
 .logo {
@@ -89,14 +92,14 @@ header {
   color: #9299a3;
 }
 
-/* WATCH */
+/* MONTRE */
 
 .watch-stage {
   position: absolute;
   width: min(88vw, 570px);
-  height: min(76vh, 760px);
+  height: min(68vh, 700px);
   left: 50%;
-  top: 49%;
+  top: 57%;
   transform: translate(-50%, -50%);
   display: flex;
   justify-content: center;
@@ -109,12 +112,13 @@ header {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
   filter: contrast(1.07) brightness(.91) saturate(1.08);
   transform-origin: center;
   will-change: transform, opacity, filter;
 }
 
-/* Remplacement visuel du marquage sur le cadran */
+/* MARQUAGE CHRONEX SUR LE CADRAN */
 
 .dial-brand {
   position: absolute;
@@ -144,7 +148,7 @@ header {
   opacity: .8;
 }
 
-/* LUMIÈRE */
+/* REFLET MÉTALLIQUE */
 
 .light-sweep {
   position: absolute;
@@ -166,9 +170,9 @@ header {
 .scene-copy {
   position: absolute;
   z-index: 12;
-  width: 90%;
+  width: 92%;
   left: 50%;
-  top: 18%;
+  top: 7%;
   transform: translateX(-50%);
   text-align: center;
   opacity: 0;
@@ -182,7 +186,7 @@ header {
   line-height: .95;
   letter-spacing: 1px;
   text-transform: uppercase;
-  text-shadow: 0 5px 25px rgba(0,0,0,.6);
+  text-shadow: 0 5px 25px rgba(0,0,0,.7);
 }
 
 .scene-subtitle {
@@ -201,7 +205,7 @@ header {
   color: var(--red);
 }
 
-/* FINAL */
+/* ÉCRAN FINAL */
 
 .final-screen {
   position: absolute;
@@ -258,7 +262,7 @@ header {
   opacity: 0;
 }
 
-/* PARTICULES DE L'EXPLOSION */
+/* PARTICULES */
 
 .explosion {
   position: absolute;
@@ -270,7 +274,7 @@ header {
   pointer-events: none;
 }
 
-/* INTRO */
+/* INTRODUCTION */
 
 .intro {
   position: absolute;
@@ -282,6 +286,7 @@ header {
   align-items: center;
   flex-direction: column;
   text-align: center;
+  padding: 24px;
   transition: opacity .9s, visibility .9s;
 }
 
@@ -414,7 +419,10 @@ footer {
   color: #858b95;
 }
 
+/* MOBILE */
+
 @media(max-width:600px) {
+
   header {
     padding: 20px 6%;
   }
@@ -431,27 +439,34 @@ footer {
 
   .watch-stage {
     width: 96vw;
-    height: 72vh;
-    top: 51%;
+    height: 66vh;
+    top: 59%;
   }
 
   .scene-copy {
-    top: 13%;
+    top: 7%;
+    width: 94%;
   }
 
   .scene-title {
-    font-size: 11vw;
+    font-size: 10.5vw;
   }
 
   .scene-subtitle {
     font-size: 7px;
     letter-spacing: 2px;
+    margin-top: 10px;
   }
 
   .controls {
     right: 6%;
     bottom: 43px;
   }
+
+  footer {
+    font-size: 7px;
+  }
+
 }
 </style>
 </head>
@@ -470,7 +485,7 @@ footer {
   <div class="watch-stage" id="watchStage">
 
     <img
-      src="montre-chronex.jpg"
+      src="./montre-chronex.JPG"
       class="watch-photo"
       id="watchPhoto"
       alt="Montre CHRONEX"
@@ -521,13 +536,13 @@ footer {
     </button>
 
     <div class="intro-note">
-      UTILISEZ VOTRE SON POUR UNE EXPÉRIENCE IMMERSIVE
+      ACTIVEZ LE SON POUR UNE EXPÉRIENCE IMMERSIVE
     </div>
 
   </div>
 
   <audio id="music" preload="auto">
-    <source src="Carnival.mp3" type="audio/mpeg">
+    <source src="./Carnival.mp3" type="audio/mpeg">
   </audio>
 
   <div class="controls">
@@ -558,7 +573,6 @@ const $ = id => document.getElementById(id);
 
 const music = $("music");
 const photo = $("watchPhoto");
-const stage = $("watchStage");
 const intro = $("intro");
 const copy = $("sceneCopy");
 const title = $("sceneTitle");
@@ -578,10 +592,22 @@ let source;
 let frequencyData;
 let animationFrame;
 let lastBass = 0;
+let isFinal = false;
 
-/* AUDIO RÉACTIF */
+/* VÉRIFICATION DE L'IMAGE */
+
+photo.addEventListener("error", () => {
+  console.error("Image introuvable : vérifie le nom montre-chronex.JPG");
+});
+
+photo.addEventListener("load", () => {
+  console.log("Photo CHRONEX chargée correctement.");
+});
+
+/* AUDIO */
 
 function setupAudio() {
+
   if (audioContext) return;
 
   const AudioContextClass =
@@ -601,9 +627,11 @@ function setupAudio() {
   analyser.connect(audioContext.destination);
 
   frequencyData = new Uint8Array(analyser.frequencyBinCount);
+
 }
 
 function getBass() {
+
   if (!analyser || !frequencyData) return 0;
 
   analyser.getByteFrequencyData(frequencyData);
@@ -615,16 +643,20 @@ function getBass() {
   }
 
   return sum / 12 / 255;
+
 }
 
 /* TEXTES */
 
 function showText(main, sub) {
+
   gsap.killTweensOf(copy);
 
   gsap.to(copy, {
     autoAlpha: 0,
+    y: -8,
     duration: .2,
+
     onComplete: () => {
 
       title.innerHTML = main;
@@ -632,7 +664,7 @@ function showText(main, sub) {
 
       gsap.fromTo(
         copy,
-        { autoAlpha: 0, y: 18 },
+        { autoAlpha: 0, y: -12 },
         {
           autoAlpha: 1,
           y: 0,
@@ -643,20 +675,25 @@ function showText(main, sub) {
 
     }
   });
+
 }
 
 function hideText() {
+
   gsap.killTweensOf(copy);
 
   gsap.to(copy, {
     autoAlpha: 0,
+    y: -8,
     duration: .25
   });
+
 }
 
-/* FLASH */
+/* FLASH CINÉMATIQUE */
 
 function flashScreen(color = "#fff") {
+
   const flash = document.createElement("div");
 
   flash.style.cssText = `
@@ -669,16 +706,22 @@ function flashScreen(color = "#fff") {
 
   $("experience").appendChild(flash);
 
-  gsap.to(flash, {
-    opacity: 0,
-    duration: .35,
-    onComplete: () => flash.remove()
-  });
+  gsap.fromTo(
+    flash,
+    { opacity: .75 },
+    {
+      opacity: 0,
+      duration: .35,
+      onComplete: () => flash.remove()
+    }
+  );
+
 }
 
-/* LUMIÈRE SUR LA MONTRE */
+/* REFLET */
 
 function lightSweep() {
+
   gsap.fromTo(
     $("lightSweep"),
     { x: "-120%" },
@@ -688,14 +731,19 @@ function lightSweep() {
       ease: "power2.inOut"
     }
   );
+
 }
 
-/* FRAGMENTATION VISUELLE DE LA PHOTO */
+/* FRAGMENTATION DE LA PHOTO */
 
 function createFragments() {
-  const image = photo;
 
-  const rect = image.getBoundingClientRect();
+  if (!photo.complete || !photo.naturalWidth) {
+    console.warn("La photo n'est pas encore chargée.");
+    return;
+  }
+
+  const rect = photo.getBoundingClientRect();
 
   const cols = 7;
   const rows = 10;
@@ -720,6 +768,7 @@ function createFragments() {
   const fragmentHeight = imageH / rows;
 
   for (let row = 0; row < rows; row++) {
+
     for (let col = 0; col < cols; col++) {
 
       const canvas = document.createElement("canvas");
@@ -730,11 +779,11 @@ function createFragments() {
       const ctx = canvas.getContext("2d");
 
       ctx.drawImage(
-        image,
-        col * image.naturalWidth / cols,
-        row * image.naturalHeight / rows,
-        image.naturalWidth / cols,
-        image.naturalHeight / rows,
+        photo,
+        col * photo.naturalWidth / cols,
+        row * photo.naturalHeight / rows,
+        photo.naturalWidth / cols,
+        photo.naturalHeight / rows,
         0,
         0,
         100,
@@ -769,6 +818,7 @@ function createFragments() {
       });
 
     }
+
   }
 
   gsap.to(fragmentContainer, {
@@ -777,11 +827,13 @@ function createFragments() {
     duration: .3,
     onComplete: () => fragmentContainer.remove()
   });
+
 }
 
 /* RÉAPPARITION DE LA MONTRE */
 
 function restoreWatch() {
+
   photo.style.opacity = 1;
 
   gsap.fromTo(
@@ -799,25 +851,66 @@ function restoreWatch() {
       ease: "expo.out"
     }
   );
+
 }
 
-/* EXPLOSION DU LOGO FINAL */
+/* PARTICULES DE L'EXPLOSION FINALE */
+
+function createFinalParticles() {
+
+  const centerX = window.innerWidth / 2;
+  const centerY = window.innerHeight / 2;
+
+  for (let i = 0; i < 100; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "explosion";
+
+    particle.style.left = centerX + "px";
+    particle.style.top = centerY + "px";
+
+    $("experience").appendChild(particle);
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 100 + Math.random() * 400;
+
+    gsap.to(particle, {
+      x: Math.cos(angle) * distance,
+      y: Math.sin(angle) * distance,
+      scale: Math.random() * 2.5,
+      opacity: 0,
+      duration: .8 + Math.random() * .8,
+      ease: "power3.out",
+      onComplete: () => particle.remove()
+    });
+
+  }
+
+}
+
+/* EXPLOSION DU LOGO */
 
 function explodeLogo() {
 
+  if (isFinal) return;
+  isFinal = true;
+
   finalScreen.classList.add("active");
 
-  gsap.set(finalScreen, { autoAlpha: 1 });
+  gsap.set(finalScreen, {
+    autoAlpha: 1
+  });
 
   gsap.fromTo(
     finalLogo,
     {
-      scale: .15,
+      scale: .12,
       opacity: 0,
-      rotation: -8
+      rotation: -10
     },
     {
-      scale: 1.08,
+      scale: 1.12,
       opacity: 1,
       rotation: 0,
       duration: .75,
@@ -845,39 +938,12 @@ function explodeLogo() {
     delay: 1.3
   });
 
-  /* Explosion de particules */
-
-  const centerX = window.innerWidth / 2;
-  const centerY = window.innerHeight / 2;
-
-  for (let i = 0; i < 75; i++) {
-
-    const particle = document.createElement("div");
-
-    particle.className = "explosion";
-
-    particle.style.left = centerX + "px";
-    particle.style.top = centerY + "px";
-
-    $("experience").appendChild(particle);
-
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 100 + Math.random() * 350;
-
-    gsap.to(particle, {
-      x: Math.cos(angle) * distance,
-      y: Math.sin(angle) * distance,
-      scale: Math.random() * 2.5,
-      opacity: 0,
-      duration: .8 + Math.random() * .8,
-      ease: "power3.out",
-      onComplete: () => particle.remove()
-    });
-  }
+  createFinalParticles();
 
   flashScreen("#fff");
 
   $("replay").classList.add("active");
+
 }
 
 /* SCÈNES */
@@ -887,6 +953,7 @@ const scenes = [
   {
     time: 0,
     action: () => {
+
       restoreWatch();
 
       showText(
@@ -895,27 +962,34 @@ const scenes = [
       );
 
       lightSweep();
+
     }
   },
 
   {
     time: 1.85,
     action: () => {
+
       showText(
         "L'EXIGENCE<br><span class='silver'>DU DÉTAIL</span>",
         "CHAQUE SECONDE A SON IMPORTANCE"
       );
+
     }
   },
 
   {
     time: 3.15,
     action: () => {
+
       hideText();
 
       gsap.fromTo(
         photo,
-        { scale: 1.1, rotationY: -10 },
+        {
+          scale: 1.1,
+          rotationY: -10
+        },
         {
           scale: 1,
           rotationY: 0,
@@ -925,88 +999,112 @@ const scenes = [
       );
 
       lightSweep();
+
     }
   },
 
   {
     time: 4.37,
     action: () => {
+
       showText(
         "LA PRÉCISION<br><span class='silver'>À L'ÉTAT PUR</span>",
         "L'ART DE SE DÉMARQUER"
       );
+
     }
   },
 
   {
     time: 5.99,
     action: () => {
+
       hideText();
+
       createFragments();
+
       flashScreen("#dce1e9");
+
     }
   },
 
   {
     time: 7.62,
     action: () => {
+
       restoreWatch();
+
       lightSweep();
+
     }
   },
 
   {
     time: 9.23,
     action: () => {
+
       showText(
         "UNE AUTRE<br><span class='red'>DIMENSION</span>",
         "LE FUTUR PREND FORME"
       );
+
     }
   },
 
   {
     time: 10.86,
     action: () => {
+
       hideText();
+
       createFragments();
+
       flashScreen("#9e102b");
+
     }
   },
 
   {
     time: 12.02,
     action: () => {
+
       restoreWatch();
 
       showText(
         "LE MOMENT<br><span class='silver'>APPROCHE</span>",
         "RESTEZ À L'ÉCOUTE"
       );
+
     }
   },
 
   {
     time: 13.22,
     action: () => {
+
       hideText();
+
       lightSweep();
+
     }
   },
 
   {
     time: 14.05,
     action: () => {
+
       showText(
         "BIENTÔT.",
         "L'ATTENTE EN VAUT LA PEINE"
       );
+
     }
   },
 
   {
     time: 15.26,
     action: () => {
+
       hideText();
 
       gsap.to(photo, {
@@ -1017,40 +1115,45 @@ const scenes = [
       });
 
       gsap.delayedCall(.65, explodeLogo);
+
     }
   }
 
 ];
 
-/* TIMELINE AUDIO */
+/* SYNCHRONISATION */
 
 function processScenes(time) {
 
   let next = -1;
 
   for (let i = 0; i < scenes.length; i++) {
+
     if (time >= scenes[i].time) {
       next = i;
     }
+
   }
 
   if (next !== currentScene) {
+
     currentScene = next;
 
     if (next >= 0) {
       scenes[next].action();
     }
+
   }
+
 }
 
-/* BOUCLE */
+/* BOUCLE PRINCIPALE */
 
 function animate() {
 
   animationFrame = requestAnimationFrame(animate);
 
   const time = music.currentTime || 0;
-
   const bass = getBass();
 
   if (bass > .52 && bass - lastBass > .04) {
@@ -1071,7 +1174,7 @@ function animate() {
 
   lastBass = bass;
 
-  if (!music.paused) {
+  if (!music.paused && !isFinal) {
     processScenes(time);
   }
 
@@ -1085,9 +1188,10 @@ function animate() {
 
   counter.textContent =
     "00:" + String(Math.floor(time)).padStart(2, "0");
+
 }
 
-/* DÉMARRAGE */
+/* LANCEMENT */
 
 async function startExperience() {
 
@@ -1115,7 +1219,9 @@ async function startExperience() {
       "VÉRIFIEZ QUE CARNIVAL.MP3 EST BIEN DANS LE DOSSIER";
 
     console.error(error);
+
   }
+
 }
 
 $("enter").addEventListener("click", startExperience);
@@ -1157,15 +1263,15 @@ $("replay").addEventListener("click", async () => {
   gsap.killTweensOf("*");
 
   currentScene = -1;
+  isFinal = false;
 
   $("replay").classList.remove("active");
 
   finalScreen.classList.remove("active");
 
   gsap.set(finalScreen, { autoAlpha: 0 });
-
-  gsap.set(finalLogo, { scale: .15, opacity: 0 });
-  gsap.set(finalSubtitle, { opacity: 0 });
+  gsap.set(finalLogo, { scale: .12, opacity: 0 });
+  gsap.set(finalSubtitle, { opacity: 0, y: 0 });
   gsap.set(finalCaption, { opacity: 0 });
 
   photo.style.opacity = 1;
@@ -1176,10 +1282,15 @@ $("replay").addEventListener("click", async () => {
 
   music.currentTime = 0;
 
-  await music.play();
+  try {
+    await music.play();
 
-  if (!animationFrame) {
-    animate();
+    if (!animationFrame) {
+      animate();
+    }
+
+  } catch (error) {
+    console.error(error);
   }
 
 });
@@ -1195,12 +1306,20 @@ music.addEventListener("ended", () => {
 /* RESPONSIVE */
 
 window.addEventListener("resize", () => {
-  gsap.set(photo, { clearProps: "transform" });
+
+  gsap.set(photo, {
+    clearProps: "transform"
+  });
+
 });
 
+/* ERREUR AUDIO */
+
 music.addEventListener("error", () => {
+
   $("intro").querySelector(".intro-note").textContent =
     "ERREUR AUDIO : VÉRIFIEZ LE FICHIER CARNIVAL.MP3";
+
 });
 
 </script>
